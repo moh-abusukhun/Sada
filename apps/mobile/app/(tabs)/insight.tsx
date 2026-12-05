@@ -1,22 +1,57 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 import { ar } from '../../src/copy/ar';
+import { useRepositories } from '../../src/db/RepositoriesProvider';
+import { buildContext } from '../../src/domain/coachContext';
+import { aiMessage } from '../../src/features/coach/aiMessage';
 import { formatDayLong } from '../../src/domain/format';
 import { habitMeterPercent } from '../../src/domain/habit';
 import { useInsight } from '../../src/features/insight/useInsight';
 import { Stats, WeekChart } from '../../src/features/insight/WeekChart';
 import { useAccentPhase } from '../../src/hooks/useAccentPhase';
 import { useToday } from '../../src/hooks/useToday';
-import { Chip, List, ListItem, Meter, Muted } from '../../src/ui/bits';
+import { useCoach } from '../../src/providers/CoachProvider';
+import { loadSnapshot } from '../../src/services/notebook';
+import { Button } from '../../src/ui/Button';
+import { Chip, List, ListItem, Meter, Muted, Row, StatusMsg } from '../../src/ui/bits';
 import { Card } from '../../src/ui/Card';
 import { Screen } from '../../src/ui/Screen';
 import { T } from '../../src/ui/Text';
 
-/** البصيرة (F-17). The AI pattern button arrives with the coach in Phase 4. */
+/** البصيرة (F-17). */
 export default function InsightScreen() {
   const { clockPhase, dayKey } = useToday();
   useAccentPhase(clockPhase);
-  const data = useInsight(dayKey);
+  const repos = useRepositories();
+  const { client } = useCoach();
+  const [version, setVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const data = useInsight(dayKey, version);
   const c = ar.insight;
+
+  // PROTOTYPE `aiPatterns`: habits and the last 7 days go to Claude only on this tap.
+  const patterns = async () => {
+    if (!client || busy) return;
+    setMsg(null);
+    const context = buildContext(await loadSnapshot(repos), 7);
+    if (!context) {
+      setMsg(ar.ai.patternsEmpty);
+      return;
+    }
+    setBusy(true);
+    try {
+      const t = await client.generate({ kind: 'patterns', context });
+      if (t) {
+        await repos.insights.add(t, dayKey);
+        setVersion((v) => v + 1);
+      } else setMsg(ar.ai.patternsNone);
+    } catch (e) {
+      setMsg(aiMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <Screen>
       <T variant="pageTitle" accessibilityRole="header">
@@ -83,7 +118,14 @@ export default function InsightScreen() {
                 </View>
               </>
             ) : null}
-            <Muted>{c.patterns.notYet}</Muted>
+            {client ? (
+              <Row>
+                <Button label={busy ? ar.ai.wait : ar.ai.patterns} kind="primary" disabled={busy} onPress={patterns} />
+              </Row>
+            ) : (
+              <Muted>{c.patterns.notYet}</Muted>
+            )}
+            <StatusMsg text={msg} />
           </Card>
         </>
       ) : null}

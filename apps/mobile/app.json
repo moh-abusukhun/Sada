@@ -53,7 +53,8 @@
         {
           "faceIDPermission": "يستخدم صدى بصمة الوجه لقفل دفترك."
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true

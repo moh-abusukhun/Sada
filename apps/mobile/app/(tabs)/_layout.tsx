@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ar } from '../../src/copy/ar';
+import { ChatProvider } from '../../src/features/coach/ChatStore';
 import { PlayersProvider } from '../../src/features/today/players';
 import { TodayStoreProvider } from '../../src/features/today/TodayStore';
 import { useToday } from '../../src/hooks/useToday';
@@ -16,20 +17,22 @@ export default function TabsLayout() {
   return (
     <TodayStoreProvider dayKey={dayKey}>
       <PlayersProvider>
-        <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: colors.bg }]}>
-          <View style={styles.header}>
-            <AppHeader dayKey={dayKey} />
-          </View>
-          <Tabs
-            tabBar={(props) => <TabBar {...props} />}
-            screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}
-          >
-            <Tabs.Screen name="index" options={{ title: ar.tabs.today }} />
-            <Tabs.Screen name="journal" options={{ title: ar.tabs.journal }} />
-            <Tabs.Screen name="coach" options={{ title: ar.tabs.coach }} />
-            <Tabs.Screen name="insight" options={{ title: ar.tabs.insight }} />
-          </Tabs>
-        </SafeAreaView>
+        <ChatProvider>
+          <SafeAreaView edges={['top']} style={[styles.flex, { backgroundColor: colors.bg }]}>
+            <View style={styles.header}>
+              <AppHeader dayKey={dayKey} />
+            </View>
+            <Tabs
+              tabBar={(props) => <TabBar {...props} />}
+              screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}
+            >
+              <Tabs.Screen name="index" options={{ title: ar.tabs.today }} />
+              <Tabs.Screen name="journal" options={{ title: ar.tabs.journal }} />
+              <Tabs.Screen name="coach" options={{ title: ar.tabs.coach }} />
+              <Tabs.Screen name="insight" options={{ title: ar.tabs.insight }} />
+            </Tabs>
+          </SafeAreaView>
+        </ChatProvider>
       </PlayersProvider>
     </TodayStoreProvider>
   );

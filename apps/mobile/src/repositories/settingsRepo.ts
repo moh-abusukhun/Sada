@@ -33,6 +33,8 @@ export const SETTINGS = {
   voice_provider: { schema: z.enum(['elevenlabs', 'cartesia']).nullable(), default: null },
   app_lock: { schema: z.boolean(), default: false },
   coach_context_default: { schema: z.boolean(), default: false },
+  // Phase 4: the Sada proxy's address (not a secret; the device token lives in SecureStore).
+  coach_url: { schema: z.string().url().max(300).nullable(), default: null },
   // F-23 export (Phase 1): when the last backup was made, and the weekly reminder.
   last_export_at: { schema: z.number().int().nullable(), default: null },
   backup_reminder: { schema: z.boolean(), default: false },

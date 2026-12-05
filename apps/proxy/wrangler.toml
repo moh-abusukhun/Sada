@@ -1,0 +1,20 @@
+# Sada proxy (ARCHITECTURE §8). Secrets are set with `wrangler secret put`, never here:
+#   ANTHROPIC_API_KEY, TOKEN_SIGNING_KEY, INVITE_CODE
+name = "sada-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+CLAUDE_MODEL = "claude-sonnet-5-5"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiterObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiterObject"]
+
+[observability]
+enabled = true

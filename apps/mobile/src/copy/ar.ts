@@ -77,8 +77,8 @@ export const ar = {
       title: 'الأنماط في كتاباتك',
       why: 'بالضغط تُرسل عاداتك وكتابات آخر 7 أيام إلى Claude لتحليلها. لا شيء يُرسل قبل أن تضغط.',
       last: (d: string) => `آخر تحليل: ${d}`,
-      /** NEW: until the coach exists (Phase 4). */
-      notYet: 'التحليل يحتاج الاتصال بـ Claude، ويصل مع المدرّب في مرحلة قادمة.',
+      /** NEW: when the coach is not connected. */
+      notYet: 'التحليل يحتاج الاتصال بـ Claude. فعّل المدرّب من الإعدادات.',
     },
   },
   /** PROTOTYPE: `saving`. NEW: `ok` and `err` (the prototype's mention cloud or connection). */
@@ -95,6 +95,75 @@ export const ar = {
   dbError: 'تعذّر فتح دفترك على هذا الجهاز. أغلق التطبيق وافتحه من جديد.',
 
   /** PROTOTYPE: shared controls. */
+  /** PROTOTYPE: المدرّب (F-16), `STARTERS`, `aiErr` and the AI buttons. NEW lines are marked. */
+  coach: {
+    title: 'حوار مع المدرّب',
+    /** PROTOTYPE, with «الصفحة» → «التطبيق» (NEW wording). */
+    why: 'رسائلك هنا تُرسل إلى Claude ليجيبك، ولا تُحفظ بعد إغلاق التطبيق. دفترك لا يُرسل إلا إذا فعّلت الخيار أدناه.',
+    starters: [
+      'ساعدني أصوغ خطة «إذا… فسوف» لعادة جديدة',
+      'اقترح سؤالًا أتركه لعقلي الليلة',
+      'لماذا لا ألتزم بما أنويه؟',
+    ],
+    field: 'رسالتك',
+    fieldPh: 'اكتب رسالتك…',
+    send: 'أرسل',
+    newChat: 'محادثة جديدة',
+    typing: 'يكتب…',
+    share: 'اسمح للمدرّب بقراءة عاداتي وكتابات آخر 3 أيام',
+    noReply: 'لم يصل رد. أعد المحاولة.',
+    you: 'أنت',
+    coachName: 'المدرّب',
+    /** NEW: shown until the coach is connected in Settings. */
+    unsetTitle: 'المدرّب غير مفعّل بعد',
+    unsetBody: 'يحتاج المدرّب خادمًا صغيرًا ورمز دعوة. فعّله من الإعدادات، وباقي الأدوات تعمل كاملة من دونه.',
+    errors: {
+      rate_limited: 'طلبات كثيرة. انتظر دقيقة ثم حاول.',
+      upstream: 'تعذّر الوصول إلى المدرّب الآن. حاول بعد قليل.',
+      bad_request: 'تعذّر الوصول إلى المدرّب الآن. حاول بعد قليل.',
+      too_large: 'النص طويل جدًا على المدرّب. اختصره ثم حاول.',
+      /** NEW */
+      not_set_up: 'المدرّب غير مفعّل بعد. فعّله من الإعدادات. باقي الأدوات تعمل من دونه.',
+      /** NEW (DESIGN.md) */
+      offline: 'المدرّب يحتاج اتصالًا بالإنترنت. باقي الأدوات تعمل من دونه.',
+      /** NEW */
+      unauthorized: 'انتهى ربط هذا الهاتف بالمدرّب. أدخل رمز الدعوة من جديد في الإعدادات.',
+      /** NEW */
+      refused: 'لم يستطع المدرّب الرد على هذا الطلب. جرّب صياغة أخرى.',
+    },
+    /** PROTOTYPE: appended when a template replaces a failed suggestion. */
+    usedTemplate: ' استخدمنا النص الجاهز.',
+    /** NEW: Settings → coach. */
+    settings: {
+      title: 'المدرّب',
+      why: 'المدرّب والاقتراحات تمر عبر خادم صغير لك يحمل مفتاح Claude. أدخل عنوانه ورمز الدعوة مرة واحدة.',
+      url: 'عنوان الخادم',
+      urlPh: 'https://sada-proxy.example.workers.dev',
+      invite: 'رمز الدعوة',
+      connect: 'فعّل المدرّب',
+      connected: 'المدرّب مفعّل على هذا الهاتف.',
+      disconnect: 'افصل المدرّب',
+      badUrl: 'اكتب عنوانًا يبدأ بـ https://',
+      wrongInvite: 'رمز الدعوة غير صحيح.',
+    },
+  },
+  /** PROTOTYPE: the AI buttons' labels and notes. */
+  ai: {
+    plan: 'اقترح الخطة',
+    planNeedWish: 'اكتب الأمنية أولًا.',
+    planDone: 'هذا اقتراح. عدّله بكلماتك قبل الحفظ.',
+    planNone: 'لم يصل اقتراح. اكتب الخطة بنفسك.',
+    affirm: 'اقترح من أمنيتي',
+    affirmNone: 'لم يصل اقتراح. جرّب بعد كتابة أمنيتك في خطة اليوم.',
+    suggestions: 'اقتراحات',
+    question: 'اقترح سؤالًا من يومي',
+    questionDone: 'هذا اقتراح. عدّله بكلماتك.',
+    questionNone: 'لم يصل اقتراح. اكتب سؤالك بنفسك.',
+    patterns: 'استخرج الأنماط',
+    patternsEmpty: 'اكتب في جلساتك بضعة أيام أولًا ليكون هناك ما يُحلَّل.',
+    patternsNone: 'لم يصل تحليل. أعد المحاولة.',
+    wait: 'لحظة…',
+  },
   common: {
     start: 'ابدأ',
     stop: 'إيقاف',

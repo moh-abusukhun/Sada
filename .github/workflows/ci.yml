@@ -42,6 +42,18 @@ jobs:
       - name: Unit and component tests
         run: pnpm --filter mobile test --ci
 
+      - name: Proxy tests (routes, validation, prompt injection, safety rules)
+        run: pnpm --filter proxy test
+
+      - name: Proxy bundles for Cloudflare Workers
+        working-directory: apps/proxy
+        run: pnpm exec wrangler deploy --dry-run --outdir dist
+
+      - name: Coach live eval (only if the ANTHROPIC_API_KEY secret is set)
+        run: pnpm --filter proxy eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
       - name: Expo Go compatibility
         run: pnpm check:expo-go
 
