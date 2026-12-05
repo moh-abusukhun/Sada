@@ -32,6 +32,17 @@ export function createEvidenceRepo(db: Db, deps: Pick<RepoDeps, 'now'>) {
       return r?.n ?? 0;
     },
 
+    /** Total evidence per day over all time, for live habits. */
+    async totalsAll(): Promise<Record<DayKey, number>> {
+      const rows = await db.getAllAsync<{ date: string; total: number }>(
+        `SELECT e.date AS date, SUM(e.count) AS total FROM evidence e
+         JOIN habit h ON h.id = e.habit_id AND h.deleted_at IS NULL
+         GROUP BY e.date`,
+        [],
+      );
+      return Object.fromEntries(rows.map((r) => [r.date, r.total]));
+    },
+
     /** Total evidence per day in [from, to] for days that have any (prototype `evTotal`). */
     async totalsByDate(from: DayKey, to: DayKey): Promise<Record<DayKey, number>> {
       const rows = await db.getAllAsync<{ date: string; total: number }>(

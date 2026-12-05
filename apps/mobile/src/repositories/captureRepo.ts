@@ -43,6 +43,15 @@ export function createCaptureRepo(db: Db, deps: RepoDeps) {
       return rows.map(fromRow);
     },
 
+    /** All live captures, oldest first (Journal). */
+    async listAll(): Promise<Capture[]> {
+      const rows = await db.getAllAsync<CaptureRow>(
+        'SELECT id, date, text, created_at FROM capture WHERE deleted_at IS NULL ORDER BY date, created_at, rowid',
+        [],
+      );
+      return rows.map(fromRow);
+    },
+
     async softDelete(id: string): Promise<void> {
       const now = deps.now();
       await db.runAsync('UPDATE capture SET deleted_at = ?, updated_at = ? WHERE id = ?', [now, now, id]);

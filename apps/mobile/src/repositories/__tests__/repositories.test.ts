@@ -206,3 +206,26 @@ describe('F-01 previous question', () => {
     expect(await repos.days.previousQuestion('2026-12-06')).toEqual({ date: '2026-12-05', question: 'سؤال اليوم' });
   });
 });
+
+describe('Phase 2 aggregate reads', () => {
+  it('totals evidence per day for live habits only', async () => {
+    const { repos } = await setup();
+    const a = await repos.habits.create({ cue: 'a', action: 'a', createdDate: '2026-12-01' });
+    const b = await repos.habits.create({ cue: 'b', action: 'b', createdDate: '2026-12-01' });
+    await repos.evidence.add(a.id, '2026-12-04', 2);
+    await repos.evidence.add(b.id, '2026-12-04', 1);
+    await repos.evidence.add(b.id, '2026-12-05', 3);
+    expect(await repos.evidence.totalsAll()).toEqual({ '2026-12-04': 3, '2026-12-05': 3 });
+    await repos.habits.softDelete(b.id);
+    expect(await repos.evidence.totalsAll()).toEqual({ '2026-12-04': 2 });
+  });
+
+  it('lists all live captures oldest first', async () => {
+    const { repos } = await setup();
+    await repos.captures.add('2026-12-05', 'ثانية');
+    const first = await repos.captures.add('2026-12-01', 'أولى');
+    await repos.captures.add('2026-12-03', 'محذوفة').then((c) => repos.captures.softDelete(c.id));
+    expect((await repos.captures.listAll()).map((c) => c.text)).toEqual(['أولى', 'ثانية']);
+    expect(first.date).toBe('2026-12-01');
+  });
+});
