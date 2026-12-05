@@ -2,6 +2,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ar } from '../../src/copy/ar';
 import { PHASES, parsePhase, type Phase } from '../../src/domain/time';
+import { SoundPanel } from '../../src/features/sound/SoundPanel';
 import { PhaseCards } from '../../src/features/today/PhaseCards';
 import { useTodayStore } from '../../src/features/today/TodayStore';
 import { useAccentPhase } from '../../src/hooks/useAccentPhase';
@@ -46,6 +47,7 @@ export default function TodayScreen() {
         {ar.phases[phase].hello}
       </T>
       <Segmented label={ar.phaseSegLabel} options={OPTIONS} value={phase} onChange={choose} />
+      <SoundPanel />
       <PhaseCards phase={phase} />
     </Screen>
   );

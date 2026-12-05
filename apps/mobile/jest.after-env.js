@@ -53,3 +53,24 @@ jest.mock('expo-secure-store', () => {
     deleteItemAsync: jest.fn(async (k) => void store.delete(k)),
   };
 });
+// Session sound (Phase 5): records every loop started, its volume and whether it stopped.
+jest.mock('./src/services/soundPlayer', () => {
+  const loops = [];
+  return {
+    __loops: loops,
+    startLoop: jest.fn((name, volume) => {
+      const h = { name, volume, stopped: false };
+      h.setVolume = jest.fn((v) => {
+        h.volume = v;
+      });
+      h.stop = jest.fn(() => {
+        h.stopped = true;
+      });
+      loops.push(h);
+      return h;
+    }),
+  };
+});
+beforeEach(() => {
+  require('./src/services/soundPlayer').__loops.length = 0;
+});

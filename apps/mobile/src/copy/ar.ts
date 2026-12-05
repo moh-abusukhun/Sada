@@ -371,4 +371,43 @@ export const ar = {
   },
   /** NEW: settings → name. */
   profile: { title: 'اسمك', field: 'اسمك كما تحب أن تُنادى' },
+  /** PROTOTYPE `soundPanel` (F-19), except lines marked NEW (Phase 5). */
+  sound: {
+    title: 'صوت الجلسة',
+    chip: { off: 'متوقف', beat: (hz: number) => `نبضات ثنائية ${hz} هرتز`, noise: 'ضجيج بنّي' },
+    why: 'خلفية صوتية اختيارية. النبضات الثنائية تحتاج سماعات لأن كل أذن تسمع نغمة مختلفة. الدراسات تجد لها أثرًا متوسطًا على الاسترخاء والتركيز، أما مزامنة موجات الدماغ فغير مثبتة. أبقِ الصوت منخفضًا.',
+    type: 'نوع الصوت',
+    types: { off: 'بلا صوت', beat: 'نبضات ثنائية', noise: 'ضجيج بنّي' },
+    beat: 'تردد النبضة',
+    beats: { 6: 'ثيتا 6 هرتز', 10: 'ألفا 10 هرتز' },
+    carrier: 'النغمة الحاملة',
+    carriers: { 200: '200 هرتز', 432: '432 هرتز', 528: '528 هرتز' },
+    volume: 'مستوى الصوت',
+    /** NEW */
+    open: 'افتح صوت الجلسة',
+    /** NEW: headphone notice before binaural beats. */
+    headphones:
+      'ضع السماعات أولًا، فكل أذن تسمع نغمة مختلفة. صدى يُبقي الصوت منخفضًا لكنه لا يتحكم في مستوى صوت جهازك، فاخفضه قبل البدء.',
+    /** NEW */
+    headphonesOk: 'السماعات جاهزة، ابدأ',
+    /** NEW: sleep-off timer. */
+    sleepOff: 'يتوقف تلقائيًا بعد (بالدقائق)',
+    /** NEW */
+    endsIn: (mmss: string) => `يتوقف الصوت بعد ${mmss}`,
+    /** NEW */
+    failed: 'تعذّر تشغيل الصوت.',
+    /** NEW: why the sound stopped when the app left the screen. */
+    stoppedAway: 'توقف الصوت لأن التطبيق خرج من الشاشة.',
+  },
+  /** PROTOTYPE F-21 hidden messages (affirmations card), except lines marked NEW (Phase 5). */
+  hidden: {
+    toggle: 'الرسائل الخفية: اعرض توكيداتي لجزء من الثانية أثناء استخدامي التطبيق',
+    countBefore: 'عُرضت ',
+    countAfter: ' رسالة في هذه الجلسة.',
+    experiment: 'التجارب المحكمة لم تجد لهذه الطريقة أثرًا يتجاوز الإيحاء، فتعامل معها كتجربة شخصية.',
+    /** NEW: the daily total kept in the counter table. */
+    today: (n: number) => `واليوم كله: ${n}.`,
+    /** NEW: settings card. */
+    title: 'الرسائل الخفية',
+  },
 } as const;
