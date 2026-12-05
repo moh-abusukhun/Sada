@@ -19,10 +19,67 @@ export const ar = {
   } satisfies Record<Phase, { label: string; hello: string }>,
   /** PROTOTYPE: accessible name of the Today segmented control. */
   phaseSegLabel: 'جلسة اليوم',
-  /** PROTOTYPE: journal empty state. */
+  /** PROTOTYPE: الدفتر (F-15). */
   journal: {
     emptyTitle: 'لا أيام مسجلة بعد',
     emptyBody: 'ابدأ من تبويب «اليوم». كل ما تكتبه هناك يُحفظ هنا مرتّبًا بالأيام.',
+    evidenceChip: (n: number) => `الأدلة: ${n}`,
+    onlyEvidence: 'سُجّلت أدلة فقط في هذا اليوم.',
+    rows: {
+      wake: 'جواب الصباح',
+      wish: 'الأمنية',
+      outcome: 'أفضل نتيجة',
+      obstacle: 'العقبة',
+      plan: 'الخطة',
+      incubProblem: 'مشكلة الحضانة',
+      incubPrep: 'التحضير',
+      incubBack: 'ما ظهر بعد الترك',
+      napQuestion: 'سؤال الغفوة',
+      napNote: 'ما ظهر في الغفوة',
+      captures: 'التقاطات',
+      writing: 'الكتابة الحرة',
+      dream: 'حلم اليقظة',
+      selfTalk: 'كلمة لنفسي',
+      question: 'سؤال قبل النوم',
+    },
+    plan: (cue: string, action: string | null) => `إذا ${cue}، فسوف ${action ?? ''}`,
+    open: 'افتح',
+    close: 'أغلق',
+  },
+  /** PROTOTYPE: البصيرة (F-17), without the AI pattern analysis until Phase 4. */
+  insight: {
+    week: {
+      title: 'آخر 7 أيام',
+      why: 'الأعمدة عدد الأدلة المسجلة. النقطتان تحت كل يوم: جلسة الصباح ثم جلسة المساء.',
+      practiceDays: 'يوم ممارسة',
+      evidence: 'دليل مسجل',
+      habits: 'عادة جارية',
+      /** NEW: screen-reader summary of a column. */
+      columnLabel: (day: string, n: number, m: boolean, e: boolean) =>
+        `${day}: ${n} دليل، جلسة الصباح ${m ? 'تمّت' : 'لم تتم'}، جلسة المساء ${e ? 'تمّت' : 'لم تتم'}`,
+    },
+    curve: {
+      title: 'منحنى العادات',
+      why: 'عدد الأيام التي نفّذت فيها كل عادة، قياسًا إلى نحو 66 يومًا يحتاجها الفعل ليصير تلقائيًا في المتوسط.',
+      meta: (n: number, started: string) => `${n} من 66 · بدأت ${started}`,
+      empty: 'لا عادات بعد. أنشئ أول عادة من خطة الصباح.',
+    },
+    calibration: {
+      title: 'معايرة الحدس',
+      why: 'كم مرة صدق حدسك، مقسومة على درجة ثقتك حين سجّلته.',
+      overall: 'صدق إجمالًا',
+      high: 'بثقة 80% فأكثر',
+      low: 'بثقة أقل من 80%',
+      rate: (hits: number, total: number) => (total ? `${hits} من ${total}` : 'لا بيانات'),
+      empty: 'لم تُحسم أي توقعات بعد. سجّل حدسك من جلسة النهار ثم عد لتحدد إن صدق.',
+    },
+    patterns: {
+      title: 'الأنماط في كتاباتك',
+      why: 'بالضغط تُرسل عاداتك وكتابات آخر 7 أيام إلى Claude لتحليلها. لا شيء يُرسل قبل أن تضغط.',
+      last: (d: string) => `آخر تحليل: ${d}`,
+      /** NEW: until the coach exists (Phase 4). */
+      notYet: 'التحليل يحتاج الاتصال بـ Claude، ويصل مع المدرّب في مرحلة قادمة.',
+    },
   },
   /** PROTOTYPE: `saving`. NEW: `ok` and `err` (the prototype's mention cloud or connection). */
   save: {

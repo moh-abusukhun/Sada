@@ -8,3 +8,8 @@ export function formatDayLong(key: DayKey): string {
     month: 'long',
   }).format(dateFromKey(key));
 }
+
+/** One-letter Arabic weekday for the week chart (prototype `fmtDow`). */
+export function formatWeekdayNarrow(key: DayKey): string {
+  return new Intl.DateTimeFormat('ar', { weekday: 'narrow' }).format(dateFromKey(key));
+}

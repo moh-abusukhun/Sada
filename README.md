@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 1 (daily practice, offline). Today has all fourteen morning, day and evening tools from the prototype, with in-app timers and guided sessions; Settings can export your data and remind you weekly to do so. Journal, Insight and Coach arrive in Phases 2 and 4.
+**Status:** Phase 2 (Journal and Insight). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings can export your data and remind you weekly to do so. Coach and the AI buttons arrive in Phase 4.
 
 ## Run it on your iPhone (Expo Go)
 
