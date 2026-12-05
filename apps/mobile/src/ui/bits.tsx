@@ -28,6 +28,8 @@ export function ChipButton({ label, onPress }: { label: string; onPress: () => v
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
+      // 36 pt tall; 4 pt of slop each side makes the 44 pt touch target.
+      hitSlop={4}
       style={({ pressed }) => [styles.chipBtn, { borderColor: colors.inputLine, opacity: pressed ? 0.7 : 1 }]}
     >
       <T variant="why">{label}</T>

@@ -141,7 +141,7 @@ export function AffirmationsCard() {
           />
           {hidden.audioOn ? (
             <T variant="why" muted>
-              {ar.hidden.audioWhy(hidden.audioToday)}
+              {ar.hidden.audioWhy(hidden.audioToday)} {ar.hidden.experiment}
             </T>
           ) : null}
         </>

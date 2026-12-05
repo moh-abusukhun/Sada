@@ -80,6 +80,9 @@ export function SoundPanel() {
                 value={String(s.prefs.carrier)}
                 onChange={(v) => s.setPrefs({ carrier: Number(v) as Carrier })}
               />
+              <T variant="why" muted>
+                {c.carrierNote}
+              </T>
             </>
           ) : null}
           <Label text={c.volume} />
@@ -92,7 +95,7 @@ export function SoundPanel() {
             value={s.prefs.volume}
             onValueChange={(v) => s.setPrefs({ volume: Math.round(v) })}
             minimumTrackTintColor={accent}
-            maximumTrackTintColor={colors.line}
+            maximumTrackTintColor={colors.inputLine}
             thumbTintColor={accent}
             inverted
             style={styles.slider}
@@ -118,7 +121,7 @@ export function SoundPanel() {
 
 function Label({ text }: { text: string }) {
   return (
-    <T variant="why" style={{ fontFamily: fonts.bodyMedium }} importantForAccessibility="no">
+    <T variant="why" style={{ fontFamily: fonts.bodyMedium }} importantForAccessibility="no" accessibilityElementsHidden>
       {text}
     </T>
   );

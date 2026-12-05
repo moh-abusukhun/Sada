@@ -25,7 +25,7 @@ export function Segmented<V extends string>({
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={[styles.seg, { borderColor: colors.line, backgroundColor: colors.surface }]}
+      style={[styles.seg, { borderColor: colors.inputLine, backgroundColor: colors.surface }]}
     >
       {options.map((o, i) => {
         const on = o.value === value;

@@ -114,3 +114,11 @@ beforeEach(() => {
   require('./src/services/clipFiles').__files.clear();
   require('./src/services/clipPlayer').__played.length = 0;
 });
+// Recording and picking voice recordings (Phase 6): native only.
+jest.mock('./src/services/recordings', () => ({
+  pickRecordings: jest.fn(async () => []),
+  recordingSize: jest.fn(() => 1000),
+  recordingBlob: jest.fn((r) => ({ name: r.name })),
+  discardRecording: jest.fn(),
+  useVoiceRecorder: () => ({ recording: false, durationMs: 0, start: jest.fn(async () => true), stop: jest.fn() }),
+}));

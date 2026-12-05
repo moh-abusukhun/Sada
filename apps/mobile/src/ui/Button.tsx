@@ -27,7 +27,7 @@ export function Button({
         sm && styles.sm,
         {
           backgroundColor: primary ? accent : colors.surface,
-          borderColor: primary ? accent : colors.line,
+          borderColor: primary ? accent : colors.inputLine,
           opacity: disabled ? 0.55 : state.pressed ? 0.8 : 1,
         },
         typeof style === 'function' ? style(state) : style,
