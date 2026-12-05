@@ -2,6 +2,7 @@ import { Stack } from 'expo-router';
 import { RepositoriesValueProvider } from '../db/RepositoriesProvider';
 import type { Db } from '../db/types';
 import { phaseFor } from '../domain/time';
+import { AppLockProvider } from '../features/lock/AppLock';
 import type { Repositories } from '../repositories';
 import { SaveStatusProvider } from '../ui/SaveStatus';
 import { ThemeProvider } from '../ui/ThemeContext';
@@ -16,7 +17,9 @@ export function makeTestRoot(repos: Repositories, db: Db) {
       <ThemeProvider initialPhase={phaseFor(new Date())}>
         <RepositoriesValueProvider repos={repos} db={db}>
           <SaveStatusProvider>
-            <Stack screenOptions={{ headerShown: false }} />
+            <AppLockProvider>
+              <Stack screenOptions={{ headerShown: false }} />
+            </AppLockProvider>
           </SaveStatusProvider>
         </RepositoriesValueProvider>
       </ThemeProvider>

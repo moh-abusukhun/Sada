@@ -175,7 +175,10 @@ export const ar = {
     },
     nap: {
       title: 'غفوة الإبداع',
-      why: 'الدقائق الأولى من النعاس خصبة للأفكار. اجلس وأمسك مفتاحًا في يدك: حين يسقط أو يرنّ المنبّه، دوّن فورًا. أبقِ الشاشة مفتوحة ليعمل المنبّه.',
+      /** PROTOTYPE, minus "keep the screen open" (DESIGN.md); the last sentence is NEW (Phase 3). */
+      why: 'الدقائق الأولى من النعاس خصبة للأفكار. اجلس وأمسك مفتاحًا في يدك: حين يسقط أو يرنّ المنبّه، دوّن فورًا. يصلك إشعار عند انتهاء الغفوة ولو أقفلت الشاشة، ما لم يكن الهاتف على الصامت أو في وضع التركيز.',
+      /** NEW */
+      notifyOff: 'التنبيهات متوقفة، فلن يصلك إشعار والشاشة مقفلة.',
       question: 'السؤال الذي تأخذه معك',
       length: 'مدة الغفوة',
       start: 'ابدأ الغفوة',
@@ -256,6 +259,46 @@ export const ar = {
     weeklyDenied: 'التنبيهات غير مسموحة. فعّلها لـ Expo Go من إعدادات الهاتف.',
     reminderTitle: 'صدى',
     reminderBody: 'حان وقت حفظ نسخة من دفترك. افتح الإعدادات ثم «صدّر نسخة من بياناتك».',
+    /** NEW (Phase 3): import and delete everything. */
+    import: 'استورد نسخة',
+    importing: 'جارٍ الاستيراد…',
+    importWhy: 'يدمج ملف نسخة مع ما على هذا الجهاز. لا يُحذف شيء: يُضاف الجديد، ويُحدَّث ما تغيّر بعد آخر تعديل هنا.',
+    imported: (added: number, updated: number) => `تم الاستيراد: ${added} جديد، ${updated} محدَّث.`,
+    importErrors: {
+      not_json: 'هذا الملف ليس نسخة من صدى.',
+      wrong_format: 'هذا الملف ليس نسخة من صدى.',
+      newer_schema: 'هذه النسخة من إصدار أحدث من صدى. حدّث التطبيق أولًا.',
+      bad_rows: 'الملف تالف أو ناقص، ولم يتغير شيء.',
+      too_big: 'الملف أكبر من أن يكون نسخة من صدى.',
+      failed: 'تعذّر فتح الملف. أعد المحاولة.',
+    },
+    deleteTitle: 'احذف كل شيء',
+    deleteWhy: 'يمحو كل ما كتبته وسجّلته على هذا الجهاز ويلغي التذكيرات. لا يمكن التراجع، فصدّر نسخة أولًا.',
+    deleteWord: 'احذف',
+    deleteConfirm: 'للتأكيد اكتب: احذف',
+    deleteNow: 'احذف نهائيًا',
+    deleted: 'حُذف كل شيء من هذا الجهاز.',
+    deleteFailed: 'تعذّر الحذف، ولم يتغير شيء.',
+  },
+  /** NEW (Phase 3): F-18 daily reminders. Their text reuses the greeting of each session. */
+  reminders: {
+    title: 'التذكيرات',
+    why: 'تذكير يومي يفتح الجلسة مباشرة، بصوت الإشعار المعتاد.',
+    morning: 'تذكير الصباح',
+    evening: 'تذكير المساء',
+    time: (label: string) => `وقت ${label}`,
+  },
+  /** NEW (Phase 3): Android notification channel names. */
+  notify: { channelReminders: 'تذكيرات الجلسات', channelTimers: 'المؤقتات' },
+  /** NEW (Phase 3): F-23 app lock. */
+  lock: {
+    title: 'قفل التطبيق',
+    why: 'يطلب بصمة الوجه أو رمز الجهاز عند فتح صدى، وبعد دقيقة في الخلفية.',
+    unavailable: 'فعّل بصمة الوجه أو رمز القفل في إعدادات الجهاز أولًا.',
+    locked: 'دفترك مقفل.',
+    unlock: 'افتح',
+    prompt: 'افتح صدى',
+    failed: 'لم يتم التحقق. حاول مرة أخرى.',
   },
   /** NEW: settings → name. */
   profile: { title: 'اسمك', field: 'اسمك كما تحب أن تُنادى' },

@@ -7,3 +7,40 @@ jest.mock('@react-native-community/slider', () => {
     return require('react').createElement(View, { ...props, testID: props.testID ?? 'slider' });
   };
 });
+
+// Local notifications: a shared fake that records what was scheduled.
+jest.mock('expo-notifications', () => {
+  const scheduled = new Map();
+  return {
+    __scheduled: scheduled,
+    getPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
+    requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
+    scheduleNotificationAsync: jest.fn(async (req) => {
+      scheduled.set(req.identifier, req);
+      return req.identifier;
+    }),
+    cancelScheduledNotificationAsync: jest.fn(async (id) => {
+      scheduled.delete(id);
+    }),
+    cancelAllScheduledNotificationsAsync: jest.fn(async () => scheduled.clear()),
+    setNotificationHandler: jest.fn(),
+    setNotificationChannelAsync: jest.fn(async () => null),
+    getLastNotificationResponse: jest.fn(() => null),
+    addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
+    SchedulableTriggerInputTypes: { WEEKLY: 'weekly', DAILY: 'daily', DATE: 'date' },
+    AndroidImportance: { DEFAULT: 3, HIGH: 4 },
+  };
+});
+jest.mock('expo-local-authentication', () => ({
+  getEnrolledLevelAsync: jest.fn(async () => 3),
+  authenticateAsync: jest.fn(async () => ({ success: true })),
+  SecurityLevel: { NONE: 0, SECRET: 1, BIOMETRIC_WEAK: 2, BIOMETRIC_STRONG: 3 },
+}));
+jest.mock('@react-native-community/datetimepicker', () => {
+  const { View } = require('react-native');
+  const Picker = (props) => require('react').createElement(View, props);
+  return { __esModule: true, default: Picker, DateTimePickerAndroid: { open: jest.fn() } };
+});
+beforeEach(() => {
+  require('expo-notifications').__scheduled.clear();
+});

@@ -14,9 +14,12 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { DATABASE_NAME } from '../src/db/constants';
 import { migrate } from '../src/db/migrations';
-import { RepositoriesProvider } from '../src/db/RepositoriesProvider';
+import { RepositoriesProvider, useRepositories } from '../src/db/RepositoriesProvider';
 import { phaseFor } from '../src/domain/time';
+import { AppLockProvider } from '../src/features/lock/AppLock';
+import { useNotificationDeepLinks } from '../src/services/deepLinks';
 import { configureNotifications } from '../src/services/notifications';
+import { syncReminders } from '../src/services/reminders';
 import { ThemeProvider, useTheme } from '../src/ui/ThemeContext';
 import { DbErrorScreen } from '../src/ui/DbErrorScreen';
 import { SaveStatusProvider } from '../src/ui/SaveStatus';
@@ -68,12 +71,27 @@ function DbGate({ children }: { children: ReactNode }) {
         <SQLiteProvider databaseName={DATABASE_NAME} onInit={(db) => migrate(db).then(() => undefined)} useSuspense>
           <HideSplashOnUnmount />
           <RepositoriesProvider>
-            <SaveStatusProvider>{children}</SaveStatusProvider>
+            <SaveStatusProvider>
+              <AppLockProvider>
+                {children}
+                <Startup />
+              </AppLockProvider>
+            </SaveStatusProvider>
           </RepositoriesProvider>
         </SQLiteProvider>
       </Suspense>
     </DbErrorBoundary>
   );
+}
+
+/** Once the database is open: re-apply reminders and follow tapped notifications (F-18). */
+function Startup() {
+  const repos = useRepositories();
+  useNotificationDeepLinks();
+  useEffect(() => {
+    void syncReminders(repos);
+  }, [repos]);
+  return null;
 }
 
 /** Hides the splash screen once real content mounts. */
