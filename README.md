@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 2 (Journal and Insight). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings can export your data and remind you weekly to do so. Coach and the AI buttons arrive in Phase 4.
+**Status:** Phase 3 (reminders and data control). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has daily morning and evening reminders, export, import, delete everything and an app lock; the nap and incubation timers notify you with the screen locked. Coach and the AI buttons arrive in Phase 4.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -70,7 +70,7 @@ apps/mobile/            Expo app
   src/repositories/     the only code that writes SQL, one per table group
   src/ui/               theme tokens, header, tab bar, cards, segmented control
   src/features/         Today's cards (morning/, day/, evening/) and the Today store
-  src/services/         beep, keep-awake, export, notifications
+  src/services/         beep, keep-awake, export/import, reminders, timer alerts, app lock check
   src/templates/        offline templates and examples from the prototype
   src/copy/ar.ts        every Arabic string
 docs/decisions/         one note per decision
@@ -83,6 +83,19 @@ Later phases add `apps/proxy` (Cloudflare Worker for the coach and voice) and `p
 ## Backups
 
 Your journal lives inside Expo Go on the phone. In **Settings → بياناتك**, "صدّر نسخة من بياناتك" writes a JSON file of everything and opens the share sheet (save it to Files or iCloud Drive). You can also switch on a weekly reminder.
+
+"استورد نسخة" merges a backup into the phone: new rows are added, a row changes only if the file's copy was edited more recently, and nothing is deleted, so importing the same file twice is harmless. "احذف كل شيء" erases everything on the phone and cancels reminders, after you type احذف to confirm.
+
+## Check on your iPhone (Phase 3)
+
+Automated tests cover the logic; these need the real phone:
+
+1. **Reminders:** in Settings, turn on the evening reminder for two minutes from now, close Sada completely, and wait. Tapping the notification should open Today on مساء.
+2. **Nap:** start a 3-minute nap and lock the phone. A notification should arrive at the end (not in Silent mode or Focus).
+3. **App lock:** turn it on, leave Sada for over a minute, come back. Note whether iOS asks for Face ID or goes straight to the passcode (Expo Go may not allow Face ID).
+4. **Backup round trip:** export, delete everything, import the file you just saved; your days should all come back.
+
+Notifications from Sada appear under **Expo Go** in iOS Settings, because Sada runs inside it.
 
 ## Rules
 

@@ -7,15 +7,6 @@ import { BACKUP_REMINDER_ID } from '../services/backupReminder';
 import { makeRepos } from '../test/renderWithStore';
 import { makeTestRoot } from '../test/TestRoot';
 
-jest.mock('expo-notifications', () => ({
-  getPermissionsAsync: jest.fn(async () => ({ granted: false, canAskAgain: true })),
-  requestPermissionsAsync: jest.fn(async () => ({ granted: true })),
-  scheduleNotificationAsync: jest.fn(async () => 'id'),
-  cancelScheduledNotificationAsync: jest.fn(async () => undefined),
-  setNotificationHandler: jest.fn(),
-  SchedulableTriggerInputTypes: { WEEKLY: 'weekly' },
-}));
-
 const written: string[] = [];
 jest.mock('expo-file-system', () => ({
   Paths: { cache: 'file:///cache' },

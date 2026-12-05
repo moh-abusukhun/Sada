@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ar } from '../../copy/ar';
 import {
   BREAK_MS,
@@ -11,6 +11,7 @@ import {
 import { mmss } from '../../domain/timer';
 import { useCountdown } from '../../hooks/useCountdown';
 import { beep } from '../../services/beep';
+import { cancelTimerAlert, scheduleTimerAlert, setTimerOnScreen } from '../../services/timerAlerts';
 import { Button } from '../../ui/Button';
 import { Clock, Quote, Row, StatusMsg } from '../../ui/bits';
 import { Card } from '../../ui/Card';
@@ -29,6 +30,11 @@ export function IncubationCard() {
   const stage = d?.incubStage === 'done' ? 'idle' : (d?.incubStage ?? 'idle');
   const total = stage === 'break' ? BREAK_MS : PREP_MS;
   const left = useCountdown(stage === 'prep' || stage === 'break' ? (d?.incubStageEndsAt ?? null) : null, total, beep);
+  const timing = (stage === 'prep' || stage === 'break') && left > 0;
+  useEffect(() => {
+    setTimerOnScreen('incubation', timing);
+    return () => setTimerOnScreen('incubation', false);
+  }, [timing]);
   if (!data || !d) return null;
   const c = ar.day.incub;
 
@@ -43,6 +49,14 @@ export function IncubationCard() {
     try {
       const next = incubationNext(state, event, Date.now());
       setMsg(null);
+      // Called back even if the app is closed (ARCHITECTURE §5).
+      if ((next.stage === 'prep' || next.stage === 'break') && next.endsAt) {
+        void scheduleTimerAlert('incubation', next.endsAt, {
+          title: c.title,
+          body: next.stage === 'prep' ? c.prepOver : c.breakOver,
+          url: '/?phase=day',
+        });
+      } else void cancelTimerAlert('incubation');
       actions.patchDay(
         {
           incubStage: next.stage,

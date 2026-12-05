@@ -13,3 +13,4 @@ One short note per decision: what was decided, why, and what would make us revis
 | [0007](0007-day-boundary-0400.md) | A day ends at 04:00 | Accepted |
 | [0008](0008-pnpm-monorepo.md) | One repository, pnpm workspace | Accepted |
 | [0009](0009-nap-alarm-in-expo-go.md) | Nap "alarm" is a local notification while in Expo Go | Accepted |
+| [0010](0010-import-merge.md) | Import merges by row and `updated_at`, never deletes | Accepted |
