@@ -39,7 +39,10 @@ export function TabBar({ state, descriptors, emitter, navigateToTab, insets }: B
               variant="body"
               style={[
                 styles.label,
-                { color: focused ? colors.ink : colors.muted, fontFamily: focused ? fonts.bodySemiBold : fonts.bodyMedium },
+                {
+                  color: focused ? colors.ink : colors.muted,
+                  fontFamily: focused ? fonts.bodySemiBold : fonts.bodyMedium,
+                },
               ]}
             >
               {label}

@@ -5,6 +5,7 @@ import { formatDayLong } from '../domain/format';
 import type { DayKey } from '../domain/time';
 import { EchoMark } from './EchoMark';
 import { GearIcon } from './GearIcon';
+import { useSaveStatus } from './SaveStatus';
 import { T } from './Text';
 import { useTheme } from './ThemeContext';
 import { minTouch } from './theme';
@@ -12,6 +13,8 @@ import { minTouch } from './theme';
 /** Prototype header: echo mark, wordmark, date and save status, plus the settings gear (DESIGN.md §2). */
 export function AppHeader({ dayKey }: { dayKey: DayKey }) {
   const { colors, accent } = useTheme();
+  const { state } = useSaveStatus();
+  const saveColor = state === 'ok' ? colors.good : state === 'err' ? colors.bad : colors.muted;
   return (
     <View style={styles.row}>
       <EchoMark color={accent} />
@@ -22,8 +25,8 @@ export function AppHeader({ dayKey }: { dayKey: DayKey }) {
         <T variant="why" muted>
           {formatDayLong(dayKey)}
         </T>
-        <T variant="small" style={{ color: colors.good }} accessibilityLiveRegion="polite">
-          {ar.saved}
+        <T variant="small" style={{ color: saveColor }} accessibilityLiveRegion="polite">
+          {ar.save[state]}
         </T>
       </View>
       <Link href="/settings" asChild>

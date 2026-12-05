@@ -25,10 +25,13 @@ export function createCaptureRepo(db: Db, deps: RepoDeps) {
       if (!t) throw new Error('Empty capture');
       const id = deps.newId();
       const now = deps.now();
-      await db.runAsync(
-        'INSERT INTO capture (id, date, text, created_at, updated_at) VALUES (?, ?, ?, ?, ?)',
-        [id, date, t, now, now],
-      );
+      await db.runAsync('INSERT INTO capture (id, date, text, created_at, updated_at) VALUES (?, ?, ?, ?, ?)', [
+        id,
+        date,
+        t,
+        now,
+        now,
+      ]);
       return { id, date, text: t, createdAt: now };
     },
 

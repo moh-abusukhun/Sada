@@ -5,12 +5,7 @@ import { useTheme } from './ThemeContext';
 type Variant = keyof typeof type;
 
 /** Text with the app's fonts, colour and right-to-left writing direction. */
-export function T({
-  variant = 'body',
-  muted,
-  style,
-  ...rest
-}: TextProps & { variant?: Variant; muted?: boolean }) {
+export function T({ variant = 'body', muted, style, ...rest }: TextProps & { variant?: Variant; muted?: boolean }) {
   const { colors } = useTheme();
   const base: TextStyle = {
     ...type[variant],

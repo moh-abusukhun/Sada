@@ -2,7 +2,9 @@ import type { DayKey } from '../domain/time';
 import { isDayKey } from '../domain/time';
 import type { Db, RepoDeps } from '../db/types';
 
-export type IncubStage = 'idle' | 'prep' | 'break' | 'back' | 'done';
+import type { IncubStage } from '../domain/incubation';
+
+export type { IncubStage };
 
 /** One row of `day`, in the app's camelCase. */
 export interface Day {
@@ -78,13 +80,29 @@ function fromRow(r: DayRow): Day {
 export function emptyDay(date: DayKey): Day {
   return {
     date,
-    wake: null, wish: null, outcome: null, obstacle: null, cue: null, action: null,
-    writing: null, dream: null, selfTalk: null, question: null,
-    incubProblem: null, incubPrep: null, incubBack: null,
-    incubStage: 'idle', incubStageEndsAt: null,
-    napQuestion: null, napNote: null, napEndsAt: null,
-    vizDone: false, affDone: false, dreamDone: false,
-    morningDoneAt: null, eveningDoneAt: null,
+    wake: null,
+    wish: null,
+    outcome: null,
+    obstacle: null,
+    cue: null,
+    action: null,
+    writing: null,
+    dream: null,
+    selfTalk: null,
+    question: null,
+    incubProblem: null,
+    incubPrep: null,
+    incubBack: null,
+    incubStage: 'idle',
+    incubStageEndsAt: null,
+    napQuestion: null,
+    napNote: null,
+    napEndsAt: null,
+    vizDone: false,
+    affDone: false,
+    dreamDone: false,
+    morningDoneAt: null,
+    eveningDoneAt: null,
     updatedAt: 0,
   };
 }
@@ -121,11 +139,21 @@ export function createDayRepo(db: Db, deps: Pick<RepoDeps, 'now'>) {
 
     /** Days in [from, to], oldest first. */
     async listRange(from: DayKey, to: DayKey): Promise<Day[]> {
-      const rows = await db.getAllAsync<DayRow>(
-        'SELECT * FROM day WHERE date >= ? AND date <= ? ORDER BY date',
-        [from, to],
-      );
+      const rows = await db.getAllAsync<DayRow>('SELECT * FROM day WHERE date >= ? AND date <= ? ORDER BY date', [
+        from,
+        to,
+      ]);
       return rows.map(fromRow);
+    },
+
+    /** F-01: the latest question left on an earlier day (prototype `prevQuestion`). */
+    async previousQuestion(today: DayKey): Promise<{ date: DayKey; question: string } | null> {
+      return db.getFirstAsync<{ date: string; question: string }>(
+        `SELECT date, question FROM day
+         WHERE date < ? AND question IS NOT NULL AND TRIM(question) != ''
+         ORDER BY date DESC LIMIT 1`,
+        [today],
+      );
     },
 
     async listAll(): Promise<Day[]> {

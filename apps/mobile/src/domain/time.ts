@@ -72,7 +72,5 @@ export function lastDayKeys(today: DayKey, n: number): DayKey[] {
 
 /** Parses the `?phase=` route param; anything else falls back. */
 export function parsePhase(value: unknown, fallback: Phase): Phase {
-  return typeof value === 'string' && (PHASES as readonly string[]).includes(value)
-    ? (value as Phase)
-    : fallback;
+  return typeof value === 'string' && (PHASES as readonly string[]).includes(value) ? (value as Phase) : fallback;
 }

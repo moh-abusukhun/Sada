@@ -43,11 +43,21 @@ export function createHunchRepo(db: Db, deps: RepoDeps) {
       if (!text) throw new Error('Empty hunch');
       if (!isValidConfidence(input.confidence)) throw new RangeError('confidence must be 50–100 in steps of 10');
       const id = deps.newId();
-      await db.runAsync(
-        'INSERT INTO hunch (id, text, confidence, created_date, updated_at) VALUES (?, ?, ?, ?, ?)',
-        [id, text, input.confidence, input.createdDate, deps.now()],
-      );
-      return { id, text, confidence: input.confidence, createdDate: input.createdDate, result: null, resolvedDate: null };
+      await db.runAsync('INSERT INTO hunch (id, text, confidence, created_date, updated_at) VALUES (?, ?, ?, ?, ?)', [
+        id,
+        text,
+        input.confidence,
+        input.createdDate,
+        deps.now(),
+      ]);
+      return {
+        id,
+        text,
+        confidence: input.confidence,
+        createdDate: input.createdDate,
+        result: null,
+        resolvedDate: null,
+      };
     },
 
     async resolve(id: string, result: HunchResult, resolvedDate: DayKey): Promise<void> {

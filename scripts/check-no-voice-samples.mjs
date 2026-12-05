@@ -10,9 +10,7 @@ const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).spli
 const RECORDING = /\.(mp4|m4a|aac|wav|aif|aiff|caf|flac|ogg|opus|webm|mp3|zip)$/i;
 const ALLOWED_AUDIO_DIR = /^apps\/mobile\/assets\/audio\//; // generated session loops (Phase 5)
 
-const bad = files.filter(
-  (f) => /(^|\/)voice-samples\//i.test(f) || (RECORDING.test(f) && !ALLOWED_AUDIO_DIR.test(f)),
-);
+const bad = files.filter((f) => /(^|\/)voice-samples\//i.test(f) || (RECORDING.test(f) && !ALLOWED_AUDIO_DIR.test(f)));
 if (bad.length) {
   console.error('These files look like voice recordings and must not be committed:\n- ' + bad.join('\n- '));
   process.exit(1);

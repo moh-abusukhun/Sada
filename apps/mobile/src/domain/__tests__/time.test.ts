@@ -1,13 +1,4 @@
-import {
-  addDays,
-  calendarKey,
-  dateFromKey,
-  dayKeyFor,
-  isDayKey,
-  lastDayKeys,
-  parsePhase,
-  phaseFor,
-} from '../time';
+import { addDays, calendarKey, dateFromKey, dayKeyFor, isDayKey, lastDayKeys, parsePhase, phaseFor } from '../time';
 
 const at = (y: number, mo: number, d: number, h: number, mi = 0) => new Date(y, mo - 1, d, h, mi);
 

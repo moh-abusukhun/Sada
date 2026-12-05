@@ -122,8 +122,12 @@ describe('P0 captureRepo, hunchRepo, affirmationRepo, insightRepo, counterRepo',
   it('logs hunches with confidence 50–100 in tens and resolves them', async () => {
     const { repos } = await setup();
     const h = await repos.hunches.add({ text: 'سيتصل اليوم', confidence: 70, createdDate: '2026-12-05' });
-    await expect(repos.hunches.add({ text: 'x', confidence: 75, createdDate: '2026-12-05' })).rejects.toThrow(RangeError);
-    await expect(repos.hunches.add({ text: 'x', confidence: 40, createdDate: '2026-12-05' })).rejects.toThrow(RangeError);
+    await expect(repos.hunches.add({ text: 'x', confidence: 75, createdDate: '2026-12-05' })).rejects.toThrow(
+      RangeError,
+    );
+    await expect(repos.hunches.add({ text: 'x', confidence: 40, createdDate: '2026-12-05' })).rejects.toThrow(
+      RangeError,
+    );
     expect(await repos.hunches.listOpen()).toHaveLength(1);
     await repos.hunches.resolve(h.id, 'hit', '2026-12-06');
     expect(await repos.hunches.listOpen()).toEqual([]);
@@ -184,5 +188,21 @@ describe('P0 settingsRepo', () => {
     await db.runAsync("INSERT INTO settings (key, value, updated_at) VALUES ('rollover_hour', '99', 1)", []);
     expect(await repos.settings.get('app_lock')).toBe(false);
     expect(await repos.settings.get('rollover_hour')).toBe(4);
+  });
+});
+
+describe('F-01 previous question', () => {
+  it('finds the latest earlier non-empty question', async () => {
+    const { repos } = await setup();
+    expect(await repos.days.previousQuestion('2026-12-05')).toBeNull();
+    await repos.days.patch('2026-12-01', { question: 'قديم' });
+    await repos.days.patch('2026-12-03', { question: 'ما الذي يعيقني؟' });
+    await repos.days.patch('2026-12-04', { question: '   ', wake: 'x' });
+    await repos.days.patch('2026-12-05', { question: 'سؤال اليوم' });
+    expect(await repos.days.previousQuestion('2026-12-05')).toEqual({
+      date: '2026-12-03',
+      question: 'ما الذي يعيقني؟',
+    });
+    expect(await repos.days.previousQuestion('2026-12-06')).toEqual({ date: '2026-12-05', question: 'سؤال اليوم' });
   });
 });
