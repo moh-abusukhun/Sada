@@ -2,7 +2,9 @@ import { Stack } from 'expo-router';
 import { RepositoriesValueProvider } from '../db/RepositoriesProvider';
 import type { Db } from '../db/types';
 import { phaseFor } from '../domain/time';
+import { HiddenMessagesProvider } from '../features/hidden/HiddenMessages';
 import { AppLockProvider } from '../features/lock/AppLock';
+import { SoundProvider } from '../features/sound/SoundStore';
 import type { CoachClient } from '../providers/coach';
 import { CoachValueProvider, type CoachValue } from '../providers/CoachProvider';
 import type { Repositories } from '../repositories';
@@ -22,7 +24,11 @@ export function makeTestRoot(repos: Repositories, db: Db, coach: CoachClient | n
           <SaveStatusProvider>
             <AppLockProvider>
               <CoachValueProvider value={value}>
-                <Stack screenOptions={{ headerShown: false }} />
+                <SoundProvider>
+                  <HiddenMessagesProvider>
+                    <Stack screenOptions={{ headerShown: false }} />
+                  </HiddenMessagesProvider>
+                </SoundProvider>
               </CoachValueProvider>
             </AppLockProvider>
           </SaveStatusProvider>

@@ -18,6 +18,8 @@ import { RepositoriesProvider, useRepositories } from '../src/db/RepositoriesPro
 import { phaseFor } from '../src/domain/time';
 import { AppLockProvider } from '../src/features/lock/AppLock';
 import { CoachProvider } from '../src/providers/CoachProvider';
+import { HiddenMessagesProvider } from '../src/features/hidden/HiddenMessages';
+import { SoundProvider } from '../src/features/sound/SoundStore';
 import { useNotificationDeepLinks } from '../src/services/deepLinks';
 import { configureNotifications } from '../src/services/notifications';
 import { syncReminders } from '../src/services/reminders';
@@ -75,8 +77,12 @@ function DbGate({ children }: { children: ReactNode }) {
             <SaveStatusProvider>
               <AppLockProvider>
                 <CoachProvider>
-                  {children}
-                  <Startup />
+                  <SoundProvider>
+                    <HiddenMessagesProvider>
+                      {children}
+                      <Startup />
+                    </HiddenMessagesProvider>
+                  </SoundProvider>
                 </CoachProvider>
               </AppLockProvider>
             </SaveStatusProvider>

@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 4 (Coach). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline.
+**Status:** Phase 5 (sound and hidden messages). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline. Today has an optional session sound (binaural beats or brown noise) with a sleep-off timer, and the affirmations card can flash your own affirmations as hidden messages.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -58,6 +58,7 @@ Run from the repository root:
 | `pnpm --filter proxy test` | Proxy routes, validation, rate limits, prompt injection and safety rules (Vitest) |
 | `pnpm check:expo-go` | Fails if a dependency won't run in Expo Go or doesn't match SDK 58 |
 | `node scripts/check-no-voice-samples.mjs` | Fails if a voice recording is tracked by Git |
+| `node apps/mobile/scripts/gen-audio.mjs` | Regenerates the session-sound loops in `apps/mobile/assets/audio/` |
 
 CI (GitHub Actions) runs all of the above, bundles the app, scans the bundle for API keys, audits dependencies and runs a secret scan.
 
@@ -70,8 +71,8 @@ apps/mobile/            Expo app
   src/db/               SQLite: migrations, database interface, provider
   src/repositories/     the only code that writes SQL, one per table group
   src/ui/               theme tokens, header, tab bar, cards, segmented control
-  src/features/         Today's cards (morning/, day/, evening/) and the Today store
-  src/services/         beep, keep-awake, export/import, reminders, timer alerts, app lock check
+  src/features/         Today's cards (morning/, day/, evening/), the Today store, sound/, hidden/, coach/, settings/
+  src/services/         beep, session-sound player, keep-awake, export/import, reminders, timer alerts, app lock check
   src/templates/        offline templates and examples from the prototype
   src/copy/ar.ts        every Arabic string
 docs/decisions/         one note per decision
@@ -97,6 +98,13 @@ Automated tests cover the logic; these need the real phone:
 4. **Backup round trip:** export, delete everything, import the file you just saved; your days should all come back.
 
 Notifications from Sada appear under **Expo Go** in iOS Settings, because Sada runs inside it.
+
+## Check on your iPhone (Phase 5)
+
+1. **Binaural beats:** with headphones on and the phone's volume low, open صوت الجلسة on Today, pick نبضات ثنائية, confirm the headphone notice. Each ear should hear a slightly different tone, with a slow wobble. Listen for a click every 10 seconds (the loop point); tell me if you hear one.
+2. **Brown noise and volume:** switch to ضجيج بنّي and move the slider; at 100 % it should still be quiet.
+3. **Sleep-off:** choose 10 minutes and leave the phone; the screen stays on and the sound stops after 10 minutes. Pressing the side button also stops it (Sada never plays in the background).
+4. **Hidden messages:** add an affirmation, switch on الرسائل الخفية, and use the app for a minute. A faint flash should appear about every 15–35 seconds, and the counter goes up. With Reduce Motion on (Settings → Accessibility → Motion), it becomes faint static text instead.
 
 ## Rules
 

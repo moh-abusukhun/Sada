@@ -1,10 +1,12 @@
+import { useMemo } from 'react';
 import { Tabs } from 'expo-router/js-tabs';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ar } from '../../src/copy/ar';
 import { ChatProvider } from '../../src/features/coach/ChatStore';
+import { HiddenOverlay } from '../../src/features/hidden/HiddenMessages';
 import { PlayersProvider } from '../../src/features/today/players';
-import { TodayStoreProvider } from '../../src/features/today/TodayStore';
+import { TodayStoreProvider, useTodayStore } from '../../src/features/today/TodayStore';
 import { useToday } from '../../src/hooks/useToday';
 import { AppHeader } from '../../src/ui/AppHeader';
 import { TabBar } from '../../src/ui/TabBar';
@@ -31,11 +33,19 @@ export default function TabsLayout() {
               <Tabs.Screen name="coach" options={{ title: ar.tabs.coach }} />
               <Tabs.Screen name="insight" options={{ title: ar.tabs.insight }} />
             </Tabs>
+            <TabsHiddenOverlay />
           </SafeAreaView>
         </ChatProvider>
       </PlayersProvider>
     </TodayStoreProvider>
   );
+}
+
+/** F-21: the user's own affirmations, flashed over every tab while the switch is on. */
+function TabsHiddenOverlay() {
+  const { data } = useTodayStore();
+  const items = useMemo(() => (data?.affirmations ?? []).map((a) => a.text), [data?.affirmations]);
+  return <HiddenOverlay items={items} />;
 }
 
 const styles = StyleSheet.create({

@@ -8,3 +8,9 @@ The prototype synthesises binaural beats and brown noise live with Web Audio. Re
 
 ## Consequences
 Gain ceilings from the prototype are kept (binaural ≤ 0.10, noise ≤ 0.20 of full scale, scaled by the slider). Playback likely stops when the screen locks in Expo Go, so sessions with sound keep the screen awake.
+
+## As built (Phase 5)
+- `apps/mobile/scripts/gen-audio.mjs` (plain Node, like `gen-beep.mjs`, instead of the planned `gen-audio.ts`) writes 10-second loops at 11,025 Hz: six stereo beat files and one mono brown-noise file, 2.8 MB together. Every frequency is a whole number of hertz, so the tone loops end where they start; the noise loop uses a 0.5 s crossfade. A fixed seed makes the output reproducible.
+- Files are full scale; the ceilings are applied as the player's volume (`domain/sound.ts`).
+- Nothing restarts by itself: the chosen sound is not restored at launch (only beat, carrier, volume and sleep-off are saved), it stops after the sleep-off timer, and it stops when the app goes to the background, because JavaScript timers can't run there to enforce the timer.
+- The headphone notice appears the first time binaural beats are chosen after each launch; sound starts only after "السماعات جاهزة، ابدأ".

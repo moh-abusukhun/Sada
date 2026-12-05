@@ -9,16 +9,20 @@ import { Chip, ChipButton, List, ListItem, Muted, Row, StatusMsg } from '../../u
 import { Card } from '../../ui/Card';
 import { Field } from '../../ui/Field';
 import { T } from '../../ui/Text';
+import { fonts } from '../../ui/theme';
+import { useHidden } from '../hidden/HiddenMessages';
+import { SwitchRow } from '../settings/SwitchRow';
 import { Player } from '../today/Player';
 import { useTodayStore } from '../today/TodayStore';
 
 /**
  * F-04 توكيدات اليوم: your own affirmations, examples, and a repeat session at
- * 6 s per line. The hidden-messages switch (F-21) arrives in Phase 5.
+ * 6 s per line. The hidden-messages switch and its counter (F-21) sit at the end.
  */
 export function AffirmationsCard() {
   const { data, actions } = useTodayStore();
   const { client } = useCoach();
+  const hidden = useHidden();
   const [draft, setDraft] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -115,6 +119,16 @@ export function AffirmationsCard() {
           />
           {data.day.affDone ? <Chip label={c.done} /> : null}
         </>
+      ) : null}
+      <SwitchRow label={ar.hidden.toggle} value={hidden.on} onChange={(v) => void hidden.setOn(v)} />
+      {hidden.on ? (
+        <T variant="why" muted>
+          {ar.hidden.countBefore}
+          <T variant="why" style={{ fontFamily: fonts.bodySemiBold }}>
+            {String(hidden.sessionCount)}
+          </T>
+          {ar.hidden.countAfter} {ar.hidden.today(hidden.todayCount)} {ar.hidden.experiment}
+        </T>
       ) : null}
     </Card>
   );

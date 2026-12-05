@@ -3,6 +3,8 @@ import type { ReactElement } from 'react';
 import { RepositoriesValueProvider } from '../db/RepositoriesProvider';
 import type { Db } from '../db/types';
 import type { DayKey } from '../domain/time';
+import { HiddenMessagesProvider } from '../features/hidden/HiddenMessages';
+import { SoundProvider } from '../features/sound/SoundStore';
 import { PlayersProvider } from '../features/today/players';
 import { TodayStoreProvider } from '../features/today/TodayStore';
 import { createRepositories, type Repositories } from '../repositories';
@@ -32,9 +34,13 @@ export async function renderWithStore(
       <RepositoriesValueProvider repos={repos} db={db}>
         <SaveStatusProvider>
           <CoachValueProvider value={coachValue(opts.coach ?? null)}>
-            <TodayStoreProvider dayKey={dayKey}>
-              <PlayersProvider>{ui}</PlayersProvider>
-            </TodayStoreProvider>
+            <SoundProvider>
+              <HiddenMessagesProvider>
+                <TodayStoreProvider dayKey={dayKey}>
+                  <PlayersProvider>{ui}</PlayersProvider>
+                </TodayStoreProvider>
+              </HiddenMessagesProvider>
+            </SoundProvider>
           </CoachValueProvider>
         </SaveStatusProvider>
       </RepositoriesValueProvider>
