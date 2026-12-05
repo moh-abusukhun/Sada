@@ -2,7 +2,13 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 /** Settings gear (path from Feather Icons, MIT licence). */
 export function GearIcon({ color, size = 24 }: { color: string; size?: number }) {
-  const s = { stroke: color, strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
+  const s = {
+    stroke: color,
+    strokeWidth: 1.8,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    fill: 'none',
+  };
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
       <Circle cx={12} cy={12} r={3} {...s} />

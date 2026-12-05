@@ -33,6 +33,9 @@ export const SETTINGS = {
   voice_provider: { schema: z.enum(['elevenlabs', 'cartesia']).nullable(), default: null },
   app_lock: { schema: z.boolean(), default: false },
   coach_context_default: { schema: z.boolean(), default: false },
+  // F-23 export (Phase 1): when the last backup was made, and the weekly reminder.
+  last_export_at: { schema: z.number().int().nullable(), default: null },
+  backup_reminder: { schema: z.boolean(), default: false },
 } as const;
 
 export type SettingKey = keyof typeof SETTINGS;

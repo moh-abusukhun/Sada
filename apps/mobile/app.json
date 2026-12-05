@@ -40,9 +40,13 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#EDF1EE",
-          "dark": { "backgroundColor": "#0C191E" }
+          "dark": {
+            "backgroundColor": "#0C191E"
+          }
         }
-      ]
+      ],
+      "expo-sharing",
+      "expo-audio"
     ],
     "experiments": {
       "typedRoutes": true

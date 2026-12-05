@@ -16,10 +16,13 @@ import { DATABASE_NAME } from '../src/db/constants';
 import { migrate } from '../src/db/migrations';
 import { RepositoriesProvider } from '../src/db/RepositoriesProvider';
 import { phaseFor } from '../src/domain/time';
+import { configureNotifications } from '../src/services/notifications';
 import { ThemeProvider, useTheme } from '../src/ui/ThemeContext';
 import { DbErrorScreen } from '../src/ui/DbErrorScreen';
+import { SaveStatusProvider } from '../src/ui/SaveStatus';
 
 void SplashScreen.preventAutoHideAsync();
+configureNotifications();
 
 export default function RootLayout() {
   // Fonts ship inside the app bundle (OFL), never fetched from Google at runtime.
@@ -64,7 +67,9 @@ function DbGate({ children }: { children: ReactNode }) {
       <Suspense fallback={<HideSplashOnUnmount keep />}>
         <SQLiteProvider databaseName={DATABASE_NAME} onInit={(db) => migrate(db).then(() => undefined)} useSuspense>
           <HideSplashOnUnmount />
-          <RepositoriesProvider>{children}</RepositoriesProvider>
+          <RepositoriesProvider>
+            <SaveStatusProvider>{children}</SaveStatusProvider>
+          </RepositoriesProvider>
         </SQLiteProvider>
       </Suspense>
     </DbErrorBoundary>
@@ -78,7 +83,6 @@ function HideSplashOnUnmount({ keep }: { keep?: boolean }) {
   }, [keep]);
   return null;
 }
-
 
 class DbErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };

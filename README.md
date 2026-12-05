@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 0 (foundations). The app opens with the header, the four tabs (اليوم · الدفتر · المدرّب · البصيرة), the Today segments and the settings screen; the daily tools arrive in Phase 1.
+**Status:** Phase 1 (daily practice, offline). Today has all fourteen morning, day and evening tools from the prototype, with in-app timers and guided sessions; Settings can export your data and remind you weekly to do so. Journal, Insight and Coach arrive in Phases 2 and 4.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -54,7 +54,7 @@ Run from the repository root:
 | `pnpm --filter mobile start` | Start the dev server for Expo Go |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript |
-| `pnpm test` | Unit and component tests (Jest) |
+| `pnpm test` | Unit, component and full-day tests (Jest, real SQL over in-memory SQLite) |
 | `pnpm check:expo-go` | Fails if a dependency won't run in Expo Go or doesn't match SDK 58 |
 | `node scripts/check-no-voice-samples.mjs` | Fails if a voice recording is tracked by Git |
 
@@ -69,6 +69,9 @@ apps/mobile/            Expo app
   src/db/               SQLite: migrations, database interface, provider
   src/repositories/     the only code that writes SQL, one per table group
   src/ui/               theme tokens, header, tab bar, cards, segmented control
+  src/features/         Today's cards (morning/, day/, evening/) and the Today store
+  src/services/         beep, keep-awake, export, notifications
+  src/templates/        offline templates and examples from the prototype
   src/copy/ar.ts        every Arabic string
 docs/decisions/         one note per decision
 scripts/                repository checks used by CI
@@ -76,6 +79,10 @@ voice-samples/          your recordings for voice cloning: git-ignored, never co
 ```
 
 Later phases add `apps/proxy` (Cloudflare Worker for the coach and voice) and `packages/shared` (request and response schemas).
+
+## Backups
+
+Your journal lives inside Expo Go on the phone. In **Settings → بياناتك**, "صدّر نسخة من بياناتك" writes a JSON file of everything and opens the share sheet (save it to Files or iCloud Drive). You can also switch on a weekly reminder.
 
 ## Rules
 

@@ -2,9 +2,9 @@ import { getUserVersion, LATEST_VERSION, migrate, MIGRATIONS, type Migration } f
 import { openRawTestDb } from '../../test/testDb';
 
 const tables = async (db: ReturnType<typeof openRawTestDb>) =>
-  (
-    await db.getAllAsync<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name", [])
-  ).map((r) => r.name);
+  (await db.getAllAsync<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name", [])).map(
+    (r) => r.name,
+  );
 
 describe('P0 migrations', () => {
   it('creates every table from ARCHITECTURE.md §4 and records the version', async () => {
@@ -12,7 +12,18 @@ describe('P0 migrations', () => {
     expect(await migrate(db)).toBe(LATEST_VERSION);
     expect(await getUserVersion(db)).toBe(LATEST_VERSION);
     expect(await tables(db)).toEqual(
-      ['affirmation', 'audio_cache', 'capture', 'counter', 'day', 'evidence', 'habit', 'hunch', 'insight', 'settings'].sort(),
+      [
+        'affirmation',
+        'audio_cache',
+        'capture',
+        'counter',
+        'day',
+        'evidence',
+        'habit',
+        'hunch',
+        'insight',
+        'settings',
+      ].sort(),
     );
   });
 

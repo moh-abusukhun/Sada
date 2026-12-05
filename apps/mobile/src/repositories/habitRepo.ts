@@ -36,18 +36,18 @@ export function createHabitRepo(db: Db, deps: RepoDeps) {
       const action = input.action.trim();
       if (!cue || !action) throw new Error('A habit needs both a cue and an action');
       const id = deps.newId();
-      await db.runAsync(
-        'INSERT INTO habit (id, cue, action, created_date, updated_at) VALUES (?, ?, ?, ?, ?)',
-        [id, cue, action, input.createdDate, deps.now()],
-      );
+      await db.runAsync('INSERT INTO habit (id, cue, action, created_date, updated_at) VALUES (?, ?, ?, ?, ?)', [
+        id,
+        cue,
+        action,
+        input.createdDate,
+        deps.now(),
+      ]);
       return (await this.get(id))!;
     },
 
     async get(id: string): Promise<Habit | null> {
-      const r = await db.getFirstAsync<HabitRow>(
-        'SELECT * FROM habit WHERE id = ? AND deleted_at IS NULL',
-        [id],
-      );
+      const r = await db.getFirstAsync<HabitRow>('SELECT * FROM habit WHERE id = ? AND deleted_at IS NULL', [id]);
       return r ? fromRow(r) : null;
     },
 

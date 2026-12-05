@@ -53,6 +53,13 @@ export function Segmented<V extends string>({
 
 const styles = StyleSheet.create({
   seg: { flexDirection: 'row', borderWidth: 1, borderRadius: radius.card, overflow: 'hidden' },
-  btn: { flex: 1, minHeight: minTouch, paddingVertical: 9, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center' },
+  btn: {
+    flex: 1,
+    minHeight: minTouch,
+    paddingVertical: 9,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   label: { fontFamily: 'IBMPlexSansArabic_500Medium', textAlign: 'center' },
 });

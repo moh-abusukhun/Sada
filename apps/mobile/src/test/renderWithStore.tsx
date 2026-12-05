@@ -1,0 +1,36 @@
+import { render } from '@testing-library/react-native';
+import type { ReactElement } from 'react';
+import { RepositoriesValueProvider } from '../db/RepositoriesProvider';
+import type { Db } from '../db/types';
+import type { DayKey } from '../domain/time';
+import { PlayersProvider } from '../features/today/players';
+import { TodayStoreProvider } from '../features/today/TodayStore';
+import { createRepositories, type Repositories } from '../repositories';
+import { SaveStatusProvider } from '../ui/SaveStatus';
+import { ThemeProvider } from '../ui/ThemeContext';
+import { openTestDb, testDeps } from './testDb';
+
+/** A fresh in-memory database with real repositories. */
+export async function makeRepos() {
+  const db = await openTestDb();
+  const repos = createRepositories(db, testDeps(Date.now()));
+  return { db, repos };
+}
+
+/** Renders a card with the same providers the Today tab uses, over real SQL. */
+export async function renderWithStore(ui: ReactElement, opts: { dayKey?: DayKey; repos?: Repositories; db?: Db } = {}) {
+  const { repos, db } = opts.repos && opts.db ? { repos: opts.repos, db: opts.db } : await makeRepos();
+  const dayKey = opts.dayKey ?? '2026-12-05';
+  const result = await render(
+    <ThemeProvider initialPhase="morning">
+      <RepositoriesValueProvider repos={repos} db={db}>
+        <SaveStatusProvider>
+          <TodayStoreProvider dayKey={dayKey}>
+            <PlayersProvider>{ui}</PlayersProvider>
+          </TodayStoreProvider>
+        </SaveStatusProvider>
+      </RepositoriesValueProvider>
+    </ThemeProvider>,
+  );
+  return { ...result, repos, dayKey };
+}
