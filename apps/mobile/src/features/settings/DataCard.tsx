@@ -11,6 +11,9 @@ import {
   scheduleBackupReminder,
 } from '../../services/backupReminder';
 import { deleteAllData } from '../../services/deleteAll';
+import { CoachError } from '../../providers/coach';
+import { aiMessage } from '../coach/aiMessage';
+import { useVoice } from '../voice/VoiceStore';
 import { importData, ImportError, parseExport } from '../../services/importData';
 import { pickBackupText } from '../../services/pickBackup';
 import { shareExport } from '../../services/shareExport';
@@ -40,6 +43,9 @@ export function DataCard({ onChanged }: { onChanged: () => void }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [typed, setTyped] = useState('');
+  const voice = useVoice();
+  const canDeleteVoice = voice.state === 'ready' && !voice.offline;
+  const [alsoVoice, setAlsoVoice] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -107,15 +113,18 @@ export function DataCard({ onChanged }: { onChanged: () => void }) {
     setMsg(null);
     setBusy('delete');
     try {
+      // The cloned voice first: if the provider can't be reached, nothing on the phone is lost yet.
+      if (alsoVoice && canDeleteVoice) await voice.remove();
       await deleteAllData(db);
       setConfirming(false);
+      setAlsoVoice(false);
       setTyped('');
       setLastExport(null);
       setWeekly(false);
       setMsg(c.deleted);
       onChanged();
-    } catch {
-      setMsg(c.deleteFailed);
+    } catch (e) {
+      setMsg(e instanceof CoachError ? aiMessage(e) : c.deleteFailed);
     } finally {
       setBusy(null);
     }
@@ -149,6 +158,7 @@ export function DataCard({ onChanged }: { onChanged: () => void }) {
         {confirming ? (
           <>
             <Field label={c.deleteConfirm} value={typed} onChangeText={setTyped} />
+            {canDeleteVoice ? <SwitchRow label={c.deleteVoiceToo} value={alsoVoice} onChange={setAlsoVoice} /> : null}
             <Row>
               <Button
                 label={c.deleteNow}

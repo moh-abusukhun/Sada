@@ -1,5 +1,6 @@
 # Sada proxy (ARCHITECTURE §8). Secrets are set with `wrangler secret put`, never here:
 #   ANTHROPIC_API_KEY, TOKEN_SIGNING_KEY, INVITE_CODE
+#   Voice (optional, Phase 6): VOICE_API_KEY, VOICE_ID (from scripts/voice-ab)
 name = "sada-proxy"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
@@ -7,14 +8,26 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 CLAUDE_MODEL = "claude-sonnet-5-5"
+# "elevenlabs" or "cartesia": the A/B winner. Empty = voice off.
+VOICE_PROVIDER = ""
+# Empty = the provider's default (eleven_multilingual_v2 / sonic-3.6).
+VOICE_MODEL = ""
 
 [[durable_objects.bindings]]
 name = "RATE_LIMITER"
 class_name = "RateLimiterObject"
 
+[[durable_objects.bindings]]
+name = "VOICE_REGISTRY"
+class_name = "VoiceRegistryObject"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["RateLimiterObject"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["VoiceRegistryObject"]
 
 [observability]
 enabled = true

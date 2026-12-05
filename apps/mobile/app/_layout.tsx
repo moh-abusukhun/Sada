@@ -20,6 +20,7 @@ import { AppLockProvider } from '../src/features/lock/AppLock';
 import { CoachProvider } from '../src/providers/CoachProvider';
 import { HiddenMessagesProvider } from '../src/features/hidden/HiddenMessages';
 import { SoundProvider } from '../src/features/sound/SoundStore';
+import { VoiceStoreProvider } from '../src/features/voice/VoiceStore';
 import { useNotificationDeepLinks } from '../src/services/deepLinks';
 import { configureNotifications } from '../src/services/notifications';
 import { syncReminders } from '../src/services/reminders';
@@ -77,12 +78,14 @@ function DbGate({ children }: { children: ReactNode }) {
             <SaveStatusProvider>
               <AppLockProvider>
                 <CoachProvider>
-                  <SoundProvider>
-                    <HiddenMessagesProvider>
-                      {children}
-                      <Startup />
-                    </HiddenMessagesProvider>
-                  </SoundProvider>
+                  <VoiceStoreProvider>
+                    <SoundProvider>
+                      <HiddenMessagesProvider>
+                        {children}
+                        <Startup />
+                      </HiddenMessagesProvider>
+                    </SoundProvider>
+                  </VoiceStoreProvider>
                 </CoachProvider>
               </AppLockProvider>
             </SaveStatusProvider>

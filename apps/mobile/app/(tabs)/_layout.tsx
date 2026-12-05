@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ar } from '../../src/copy/ar';
 import { ChatProvider } from '../../src/features/coach/ChatStore';
+import { HiddenAudio } from '../../src/features/hidden/HiddenAudio';
 import { HiddenOverlay } from '../../src/features/hidden/HiddenMessages';
 import { PlayersProvider } from '../../src/features/today/players';
 import { TodayStoreProvider, useTodayStore } from '../../src/features/today/TodayStore';
@@ -41,11 +42,16 @@ export default function TabsLayout() {
   );
 }
 
-/** F-21: the user's own affirmations, flashed over every tab while the switch is on. */
+/** F-21 / F-22: your own affirmations, flashed over every tab, or heard under the brown noise. */
 function TabsHiddenOverlay() {
   const { data } = useTodayStore();
   const items = useMemo(() => (data?.affirmations ?? []).map((a) => a.text), [data?.affirmations]);
-  return <HiddenOverlay items={items} />;
+  return (
+    <>
+      <HiddenOverlay items={items} />
+      <HiddenAudio items={items} />
+    </>
+  );
 }
 
 const styles = StyleSheet.create({

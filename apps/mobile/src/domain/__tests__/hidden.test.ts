@@ -1,4 +1,4 @@
-import { FLASH_MIN_GAP_MS, firstFlashDelay, nextFlashAt, pickMessage } from '../hidden';
+import { FLASH_MIN_GAP_MS, firstFlashDelay, hiddenAudioGain, nextFlashAt, pickMessage } from '../hidden';
 
 describe('nextFlashAt', () => {
   it('waits 15–35 s, as in the prototype', () => {
@@ -39,5 +39,13 @@ describe('pickMessage', () => {
     expect(pickMessage(['أ', 'ب', 'ج'], () => 0)).toBe('أ');
     expect(pickMessage(['أ', 'ب', 'ج'], () => 0.99)).toBe('ج');
     expect(pickMessage(['أ', 'ب'], () => 1)).toBe('ب');
+  });
+});
+
+describe('hiddenAudioGain (F-22)', () => {
+  it('sits 30 dB under the noise, and is silent without it', () => {
+    expect(hiddenAudioGain(0.1)).toBeCloseTo(0.1 * 0.0316, 4);
+    expect(hiddenAudioGain(0)).toBe(0);
+    expect(hiddenAudioGain(Number.NaN)).toBe(0);
   });
 });
