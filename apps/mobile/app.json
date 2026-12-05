@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Sada",
+    "slug": "sada",
+    "scheme": "sada",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#EDF1EE",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.sada.echo"
+    },
+    "android": {
+      "package": "app.sada.echo",
+      "adaptiveIcon": {
+        "backgroundColor": "#EDF1EE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#EDF1EE",
+          "dark": { "backgroundColor": "#0C191E" }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

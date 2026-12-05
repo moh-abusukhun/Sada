@@ -1,0 +1,87 @@
+# صدى · Sada
+
+An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
+
+**Status:** Phase 0 (foundations). The app opens with the header, the four tabs (اليوم · الدفتر · المدرّب · البصيرة), the Today segments and the settings screen; the daily tools arrive in Phase 1.
+
+## Run it on your iPhone (Expo Go)
+
+Sada runs inside the free **Expo Go** app; no Apple Developer account is needed.
+
+One-time setup on your PC (Windows is fine):
+
+1. Install [Node.js 22 or newer](https://nodejs.org/) and Git.
+2. Install pnpm: `npm install -g pnpm`
+3. Clone and install:
+   ```sh
+   git clone https://github.com/moh-abusukhun/Sada.git
+   cd Sada
+   pnpm install
+   ```
+4. Install **Expo Go** from the App Store on your iPhone and sign in with your Expo account. Sign in to the same account on the PC with `pnpm --filter mobile exec expo login` (Expo Go needs both sides signed in to the same account since SDK 57).
+
+Every time:
+
+```sh
+pnpm --filter mobile start
+```
+
+Scan the QR code with the iPhone camera. The phone and the PC must be on the same Wi-Fi; if that doesn't work, use `pnpm --filter mobile start --tunnel`.
+
+If the first launch shows the layout left-to-right, close Expo Go completely and open Sada again: the right-to-left setting is applied on the next launch.
+
+**Expo Go versions.** Expo Go only opens projects built for its own SDK version. This project uses **SDK 58**. When the App Store updates Expo Go to a newer SDK, Sada has to be upgraded that week; turning off automatic App Store updates avoids surprises.
+
+### Opening Sada without the PC (to be tested)
+
+The plan is to publish with EAS Update so Expo Go can open Sada with the PC switched off. This has not been confirmed yet:
+
+```sh
+cd apps/mobile
+npx eas-cli@latest login
+npx eas-cli@latest init            # links the project to your Expo account (adds an id to app.json)
+npx eas-cli@latest update --branch main --message "Phase 0"
+```
+
+Then, with the PC off, open Expo Go (signed in to the same account) and look for Sada under your projects. Report what you see; if it doesn't open, we decide how to proceed before Phase 1.
+
+## Commands
+
+Run from the repository root:
+
+| Command | What it does |
+|---|---|
+| `pnpm --filter mobile start` | Start the dev server for Expo Go |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | TypeScript |
+| `pnpm test` | Unit and component tests (Jest) |
+| `pnpm check:expo-go` | Fails if a dependency won't run in Expo Go or doesn't match SDK 58 |
+| `node scripts/check-no-voice-samples.mjs` | Fails if a voice recording is tracked by Git |
+
+CI (GitHub Actions) runs all of the above, bundles the app, scans the bundle for API keys, audits dependencies and runs a secret scan.
+
+## Layout
+
+```
+apps/mobile/            Expo app
+  app/                  routes (expo-router): (tabs)/ index, journal, coach, insight; settings/
+  src/domain/           pure logic, no React or I/O (day rollover, phases, formatting)
+  src/db/               SQLite: migrations, database interface, provider
+  src/repositories/     the only code that writes SQL, one per table group
+  src/ui/               theme tokens, header, tab bar, cards, segmented control
+  src/copy/ar.ts        every Arabic string
+docs/decisions/         one note per decision
+scripts/                repository checks used by CI
+voice-samples/          your recordings for voice cloning: git-ignored, never committed
+```
+
+Later phases add `apps/proxy` (Cloudflare Worker for the coach and voice) and `packages/shared` (request and response schemas).
+
+## Rules
+
+- **Expo Go only.** No custom native modules. `pnpm check:expo-go` enforces it.
+- **Right-to-left Arabic.** Copy comes verbatim from the prototype; new copy is marked in `src/copy/ar.ts` until the owner approves it.
+- **A day ends at 04:00.** Anything written before 4 AM belongs to the previous day ([0007](docs/decisions/0007-day-boundary-0400.md)).
+- **Private by default.** Data stays on the phone. Nothing leaves it except through buttons that say so.
+- **No secrets in the repository or the app.** This repository is public. API keys live only in the proxy's secrets; `.env.example` lists names only.
+- **Never commit voice recordings.** `voice-samples/` is git-ignored and CI fails if a recording is tracked.
