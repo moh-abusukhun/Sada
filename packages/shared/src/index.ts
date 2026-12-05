@@ -49,7 +49,45 @@ export const ChatRequest = z.object({
 });
 export type ChatRequest = z.infer<typeof ChatRequest>;
 
-export const ERROR_CODES = ['bad_request', 'unauthorized', 'rate_limited', 'upstream', 'refused', 'too_large'] as const;
+/* ---------- Voice (F-20, F-22) ---------- */
+
+/** Longest text synthesised in one call (one line of a session). */
+export const MAX_SPEAK_CHARS = 500;
+/** Recordings sent for cloning: at most this many files and bytes in total. */
+export const MAX_VOICE_FILES = 5;
+export const MAX_VOICE_BYTES = 10 * 1024 * 1024;
+/** The prototype spoke at rate 0.85. */
+export const DEFAULT_SPEECH_RATE = 0.85;
+
+export const VOICE_PROVIDERS = ['elevenlabs', 'cartesia'] as const;
+export type VoiceProviderName = (typeof VOICE_PROVIDERS)[number];
+
+export const VoiceStatus = z.object({
+  status: z.enum(['none', 'ready']),
+  provider: z.enum(VOICE_PROVIDERS).nullable(),
+  /** Changes when the voice changes, so the app knows its cached audio is stale (not the voice id). */
+  tag: z.string().max(64).nullable(),
+});
+export type VoiceStatus = z.infer<typeof VoiceStatus>;
+
+export const SpeakRequest = z.object({
+  text: z.string().trim().min(1).max(MAX_SPEAK_CHARS),
+  speed: z.number().min(0.7).max(1.2).optional(),
+});
+export type SpeakRequest = z.infer<typeof SpeakRequest>;
+
+export const ERROR_CODES = [
+  'bad_request',
+  'unauthorized',
+  'rate_limited',
+  'upstream',
+  'refused',
+  'too_large',
+  /** Voice: no cloned voice yet (or it was deleted). */
+  'no_voice',
+  /** Voice: the server has no voice provider configured. */
+  'voice_off',
+] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 export const ErrorResponse = z.object({ error: z.enum(ERROR_CODES) });
 

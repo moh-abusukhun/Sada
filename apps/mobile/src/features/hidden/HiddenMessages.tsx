@@ -16,8 +16,9 @@ import { useToday } from '../../hooks/useToday';
 import { T } from '../../ui/Text';
 import { useTheme } from '../../ui/ThemeContext';
 
-/** Name of the daily total in the `counter` table. */
+/** Names of the daily totals in the `counter` table. */
 export const HIDDEN_VISUAL_COUNTER = 'hidden_visual';
+export const HIDDEN_AUDIO_COUNTER = 'hidden_audio';
 
 export interface HiddenValue {
   on: boolean;
@@ -27,6 +28,12 @@ export interface HiddenValue {
   /** Messages shown today (04:00 rollover), kept in the database. */
   todayCount: number;
   recordShown(): void;
+  /** F-22: affirmations in your voice under the brown noise. */
+  audioOn: boolean;
+  setAudioOn(on: boolean): Promise<void>;
+  /** Clips heard today. */
+  audioToday: number;
+  recordHeard(): void;
   reload(): Promise<void>;
 }
 
@@ -39,6 +46,8 @@ export function HiddenMessagesProvider({ children }: { children: ReactNode }) {
   const [on, setOnState] = useState(false);
   const [sessionCount, setSession] = useState(0);
   const [todayCount, setToday] = useState(0);
+  const [audioOn, setAudioOnState] = useState(false);
+  const [audioToday, setAudioToday] = useState(0);
   // A tap on the switch before the first read finishes must not be undone by it.
   const touched = useRef(false);
 
@@ -46,6 +55,8 @@ export function HiddenMessagesProvider({ children }: { children: ReactNode }) {
     const r = await readHidden(repos, dayKey);
     setOnState(r.on);
     setToday(r.today);
+    setAudioOnState(r.audioOn);
+    setAudioToday(r.audioToday);
   }, [repos, dayKey]);
 
   useEffect(() => {
@@ -53,8 +64,12 @@ export function HiddenMessagesProvider({ children }: { children: ReactNode }) {
     readHidden(repos, dayKey)
       .then((r) => {
         if (!alive) return;
-        if (!touched.current) setOnState(r.on);
+        if (!touched.current) {
+          setOnState(r.on);
+          setAudioOnState(r.audioOn);
+        }
         setToday(r.today);
+        setAudioToday(r.audioToday);
       })
       .catch(() => undefined);
     return () => {
@@ -71,6 +86,22 @@ export function HiddenMessagesProvider({ children }: { children: ReactNode }) {
     [repos],
   );
 
+  const setAudioOn = useCallback(
+    async (v: boolean) => {
+      touched.current = true;
+      setAudioOnState(v);
+      await repos.settings.set('hidden_audio', v);
+    },
+    [repos],
+  );
+
+  const recordHeard = useCallback(() => {
+    repos.counters
+      .increment(HIDDEN_AUDIO_COUNTER, dayKey)
+      .then(setAudioToday)
+      .catch(() => undefined);
+  }, [repos, dayKey]);
+
   const recordShown = useCallback(() => {
     setSession((n) => n + 1);
     repos.counters
@@ -80,18 +111,20 @@ export function HiddenMessagesProvider({ children }: { children: ReactNode }) {
   }, [repos, dayKey]);
 
   const value = useMemo(
-    () => ({ on, setOn, sessionCount, todayCount, recordShown, reload }),
-    [on, setOn, sessionCount, todayCount, recordShown, reload],
+    () => ({ on, setOn, sessionCount, todayCount, recordShown, audioOn, setAudioOn, audioToday, recordHeard, reload }),
+    [on, setOn, sessionCount, todayCount, recordShown, audioOn, setAudioOn, audioToday, recordHeard, reload],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
 async function readHidden(repos: Repositories, dayKey: DayKey) {
-  const [on, today] = await Promise.all([
+  const [on, today, audioOn, audioToday] = await Promise.all([
     repos.settings.get('hidden_visual'),
     repos.counters.get(HIDDEN_VISUAL_COUNTER, dayKey),
+    repos.settings.get('hidden_audio'),
+    repos.counters.get(HIDDEN_AUDIO_COUNTER, dayKey),
   ]);
-  return { on, today };
+  return { on, today, audioOn, audioToday };
 }
 
 export function useHidden(): HiddenValue {

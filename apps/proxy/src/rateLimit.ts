@@ -16,6 +16,12 @@ export const LIMITS = {
     { windowMs: 86_400_000, max: 150 },
   ],
   device: [{ windowMs: 3_600_000, max: 10 }],
+  // Voice: a session is up to ~10 lines; the cache means each line is synthesised once.
+  speak: [
+    { windowMs: 60_000, max: 30 },
+    { windowMs: 86_400_000, max: 200 },
+  ],
+  clone: [{ windowMs: 86_400_000, max: 5 }],
 } satisfies Record<string, Limit[]>;
 export type LimitKind = keyof typeof LIMITS;
 

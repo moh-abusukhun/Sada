@@ -74,3 +74,43 @@ jest.mock('./src/services/soundPlayer', () => {
 beforeEach(() => {
   require('./src/services/soundPlayer').__loops.length = 0;
 });
+// Voice clips (Phase 6): an in-memory "disk", and a player whose clips last one second.
+jest.mock('./src/services/clipFiles', () => {
+  const files = new Map();
+  return {
+    __files: files,
+    clipKey: jest.fn(async (tag, text) => `${tag}:${text}`),
+    clipUri: jest.fn((path) => (files.has(path) ? path : null)),
+    writeClip: jest.fn(async (key, bytes) => {
+      const uri = `file:///audio-cache/${encodeURIComponent(key)}.mp3`;
+      files.set(uri, bytes);
+      return uri;
+    }),
+    clearClips: jest.fn(() => files.clear()),
+  };
+});
+jest.mock('./src/services/clipPlayer', () => {
+  const played = [];
+  return {
+    __played: played,
+    playClip: jest.fn((uri, volume = 1) => {
+      const h = { uri, volume, stopped: false };
+      played.push(h);
+      let finish;
+      h.done = new Promise((res) => {
+        finish = res;
+      });
+      const t = setTimeout(() => finish(), 1000);
+      h.stop = jest.fn(() => {
+        h.stopped = true;
+        clearTimeout(t);
+        finish();
+      });
+      return h;
+    }),
+  };
+});
+beforeEach(() => {
+  require('./src/services/clipFiles').__files.clear();
+  require('./src/services/clipPlayer').__played.length = 0;
+});

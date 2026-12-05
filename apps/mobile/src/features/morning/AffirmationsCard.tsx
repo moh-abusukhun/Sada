@@ -12,17 +12,19 @@ import { T } from '../../ui/Text';
 import { fonts } from '../../ui/theme';
 import { useHidden } from '../hidden/HiddenMessages';
 import { SwitchRow } from '../settings/SwitchRow';
+import { useVoice } from '../voice/VoiceStore';
 import { Player } from '../today/Player';
 import { useTodayStore } from '../today/TodayStore';
 
 /**
  * F-04 توكيدات اليوم: your own affirmations, examples, and a repeat session at
- * 6 s per line. The hidden-messages switch and its counter (F-21) sit at the end.
+ * 6 s per line. The hidden-messages switches and counters (F-21, F-22 with your voice) sit at the end.
  */
 export function AffirmationsCard() {
   const { data, actions } = useTodayStore();
   const { client } = useCoach();
   const hidden = useHidden();
+  const voice = useVoice();
   const [draft, setDraft] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -129,6 +131,20 @@ export function AffirmationsCard() {
           </T>
           {ar.hidden.countAfter} {ar.hidden.today(hidden.todayCount)} {ar.hidden.experiment}
         </T>
+      ) : null}
+      {voice.state === 'ready' ? (
+        <>
+          <SwitchRow
+            label={ar.hidden.audioToggle}
+            value={hidden.audioOn}
+            onChange={(v) => void hidden.setAudioOn(v)}
+          />
+          {hidden.audioOn ? (
+            <T variant="why" muted>
+              {ar.hidden.audioWhy(hidden.audioToday)}
+            </T>
+          ) : null}
+        </>
       ) : null}
     </Card>
   );

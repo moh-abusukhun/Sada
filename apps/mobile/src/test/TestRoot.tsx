@@ -5,7 +5,9 @@ import { phaseFor } from '../domain/time';
 import { HiddenMessagesProvider } from '../features/hidden/HiddenMessages';
 import { AppLockProvider } from '../features/lock/AppLock';
 import { SoundProvider } from '../features/sound/SoundStore';
+import { VoiceStoreProvider } from '../features/voice/VoiceStore';
 import type { CoachClient } from '../providers/coach';
+import type { VoiceClient } from '../providers/voice';
 import { CoachValueProvider, type CoachValue } from '../providers/CoachProvider';
 import type { Repositories } from '../repositories';
 import { SaveStatusProvider } from '../ui/SaveStatus';
@@ -15,8 +17,13 @@ import { ThemeProvider } from '../ui/ThemeContext';
  * Stand-in for app/_layout.tsx in tests: the real one also loads fonts and
  * opens expo-sqlite, which need a device. Repositories run over in-memory SQLite.
  */
-export function makeTestRoot(repos: Repositories, db: Db, coach: CoachClient | null = null) {
-  const value = coachValue(coach);
+export function makeTestRoot(
+  repos: Repositories,
+  db: Db,
+  coach: CoachClient | null = null,
+  voice: VoiceClient | null = null,
+) {
+  const value = coachValue(coach, voice);
   return function TestRoot() {
     return (
       <ThemeProvider initialPhase={phaseFor(new Date())}>
@@ -24,11 +31,13 @@ export function makeTestRoot(repos: Repositories, db: Db, coach: CoachClient | n
           <SaveStatusProvider>
             <AppLockProvider>
               <CoachValueProvider value={value}>
-                <SoundProvider>
-                  <HiddenMessagesProvider>
-                    <Stack screenOptions={{ headerShown: false }} />
-                  </HiddenMessagesProvider>
-                </SoundProvider>
+                <VoiceStoreProvider>
+                  <SoundProvider>
+                    <HiddenMessagesProvider>
+                      <Stack screenOptions={{ headerShown: false }} />
+                    </HiddenMessagesProvider>
+                  </SoundProvider>
+                </VoiceStoreProvider>
               </CoachValueProvider>
             </AppLockProvider>
           </SaveStatusProvider>
@@ -39,11 +48,12 @@ export function makeTestRoot(repos: Repositories, db: Db, coach: CoachClient | n
 }
 
 /** A connected coach backed by `client`, or the "not set up" state when null. */
-export function coachValue(client: CoachClient | null): CoachValue {
+export function coachValue(client: CoachClient | null, voice: VoiceClient | null = null): CoachValue {
   return {
-    status: client ? 'ready' : 'unset',
+    status: client || voice ? 'ready' : 'unset',
     client,
-    url: client ? 'https://proxy.test' : null,
+    voice,
+    url: client || voice ? 'https://proxy.test' : null,
     connect: jest.fn(async () => undefined),
     disconnect: jest.fn(async () => undefined),
     reload: jest.fn(async () => undefined),

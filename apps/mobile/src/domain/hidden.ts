@@ -30,3 +30,16 @@ export function pickMessage<T>(items: readonly T[], rand: () => number = Math.ra
   if (!items.length) return null;
   return items[Math.floor(unit(rand) * items.length)] ?? null;
 }
+
+/**
+ * Audio hidden messages (F-22): your affirmations in your voice, far below the
+ * brown noise. ⚠️ Guess (ARCHITECTURE §7): −30 dB relative to the noise.
+ */
+export const HIDDEN_AUDIO_DB = -30;
+/** ⚠️ Guess: a pause between clips. */
+export const HIDDEN_AUDIO_GAP_MS = 2_000;
+
+export function hiddenAudioGain(noiseGain: number): number {
+  if (!Number.isFinite(noiseGain) || noiseGain <= 0) return 0;
+  return noiseGain * Math.pow(10, HIDDEN_AUDIO_DB / 20);
+}

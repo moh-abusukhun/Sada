@@ -1,5 +1,6 @@
 import type { Db, RepoDeps } from '../db/types';
 import { createAffirmationRepo } from './affirmationRepo';
+import { createAudioCacheRepo } from './audioCacheRepo';
 import { createCaptureRepo } from './captureRepo';
 import { createCounterRepo } from './counterRepo';
 import { createDayRepo } from './dayRepo';
@@ -20,6 +21,7 @@ export function createRepositories(db: Db, deps: RepoDeps) {
     insights: createInsightRepo(db, deps),
     counters: createCounterRepo(db),
     settings: createSettingsRepo(db, deps),
+    audioCache: createAudioCacheRepo(db, deps),
   };
 }
 

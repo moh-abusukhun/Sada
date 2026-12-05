@@ -130,6 +130,10 @@ export const ar = {
       unauthorized: 'انتهى ربط هذا الهاتف بالمدرّب. أدخل رمز الدعوة من جديد في الإعدادات.',
       /** NEW */
       refused: 'لم يستطع المدرّب الرد على هذا الطلب. جرّب صياغة أخرى.',
+      /** NEW (Phase 6) */
+      no_voice: 'لم تُنشئ صوتك بعد. أنشئه من الإعدادات.',
+      /** NEW (Phase 6) */
+      voice_off: 'لم يُضبط مزوّد الصوت على الخادم بعد.',
     },
     /** PROTOTYPE: appended when a template replaces a failed suggestion. */
     usedTemplate: ' استخدمنا النص الجاهز.',
@@ -346,6 +350,8 @@ export const ar = {
     deleteWord: 'احذف',
     deleteConfirm: 'للتأكيد اكتب: احذف',
     deleteNow: 'احذف نهائيًا',
+    /** NEW (Phase 6) */
+    deleteVoiceToo: 'واحذف صوتي عند مزوّد الصوت أيضًا',
     deleted: 'حُذف كل شيء من هذا الجهاز.',
     deleteFailed: 'تعذّر الحذف، ولم يتغير شيء.',
   },
@@ -399,6 +405,56 @@ export const ar = {
     /** NEW: why the sound stopped when the app left the screen. */
     stoppedAway: 'توقف الصوت لأن التطبيق خرج من الشاشة.',
   },
+  /** NEW (Phase 6): F-20 your cloned voice, except lines marked PROTOTYPE. */
+  voice: {
+    title: 'صوتك',
+    why: 'تسمع جلساتك بصوتك أنت: تخيّل الخطوات والتوكيدات وأحلام اليقظة. تُصنع نسخة صوتك عند مزوّد الصوت، وتُحفظ المقاطع على هاتفك لتعمل من دون إنترنت.',
+    unset: 'يعمل صوتك عبر خادم المدرّب نفسه. فعّل المدرّب أولًا.',
+    off: 'لم يُضبط مزوّد الصوت على الخادم بعد (خطوات «اختبار الصوت» في المستودع).',
+    none: 'لم تُنشئ صوتك بعد.',
+    ready: (provider: string) => `صوتك جاهز (${provider}).`,
+    offlineReady: 'صوتك محفوظ. المقاطع المحفوظة تعمل من دون إنترنت.',
+    checking: 'يتحقق…',
+    error: 'تعذّر التحقق من صوتك الآن.',
+    retry: 'أعد المحاولة',
+    providers: { elevenlabs: 'ElevenLabs', cartesia: 'Cartesia' },
+    create: 'أنشئ صوتي',
+    test: 'استمع لصوتك',
+    testLine: 'أنا أبدأ يومي بخطوة صغيرة أقدر عليها.',
+    delete: 'احذف صوتي',
+    deleteWhy: 'يُحذف صوتك عند المزوّد وتُمسح مقاطعه المحفوظة على هاتفك. لا يمكن التراجع.',
+    deleteConfirm: 'نعم، احذفه نهائيًا',
+    deleted: 'حُذف صوتك.',
+    /** PROTOTYPE: the player button. */
+    listen: 'استمع',
+    preparing: 'يُحضّر صوتك…',
+    /** PROTOTYPE `listenPl` failure line. */
+    listenFailed: 'تعذّر تشغيل الصوت. اضغط «ابدأ» واقرأ الخطوات على مهلك.',
+    onboarding: {
+      title: 'أنشئ صوتك',
+      intro:
+        'يصنع صدى نسخة من صوتك ليقرأ لك جلساتك. يكفي دقيقة إلى ثلاث دقائق من كلامك الواضح في مكان هادئ: سجّلها هنا أو اختر تسجيلات موجودة.',
+      privacy:
+        'تُرسل التسجيلات مرة واحدة إلى مزوّد الصوت عبر خادمك، ثم تُمحى من هاتفك. يمكنك حذف صوتك متى شئت من الإعدادات.',
+      consent: 'هذا صوتي أنا، وأوافق على صنع نسخة منه',
+      readThis: 'اقرأ بصوتك الطبيعي وبهدوء، مثلًا توكيداتك أو صفحة من كتاب تحبه.',
+      record: 'سجّل',
+      stop: 'أوقف التسجيل',
+      recording: (mmss: string) => `يسجّل… ${mmss}`,
+      import: 'اختر تسجيلات',
+      count: (n: number) => `التسجيلات الجاهزة: ${n}`,
+      recordingName: (n: number) => `تسجيل ${n}`,
+      remove: 'احذف',
+      tooMany: 'خمس تسجيلات على الأكثر.',
+      tooBig: 'التسجيلات أكبر من 10 ميغابايت. اختر أقل.',
+      micDenied: 'لم يُسمح باستخدام الميكروفون. اسمح به لـ Expo Go من إعدادات الجهاز، أو اختر تسجيلات موجودة.',
+      needConsent: 'أكّد أولًا أن هذا صوتك.',
+      creating: 'يُصنع صوتك… قد يستغرق دقيقة.',
+      made: 'صوتك جاهز. استمع للسطر التجريبي ثم اعتمده.',
+      approve: 'اعتمده',
+      redo: 'احذفه وأعد المحاولة',
+    },
+  },
   /** PROTOTYPE F-21 hidden messages (affirmations card), except lines marked NEW (Phase 5). */
   hidden: {
     toggle: 'الرسائل الخفية: اعرض توكيداتي لجزء من الثانية أثناء استخدامي التطبيق',
@@ -409,5 +465,9 @@ export const ar = {
     today: (n: number) => `واليوم كله: ${n}.`,
     /** NEW: settings card. */
     title: 'الرسائل الخفية',
+    /** NEW (Phase 6): F-22 audio hidden messages. */
+    audioToggle: 'الرسائل الخفية بصوتك: كرّر توكيداتي بصوت خافت جدًا تحت الضجيج البنّي',
+    /** NEW (Phase 6) */
+    audioWhy: (n: number) => `تعمل فقط أثناء تشغيل الضجيج البنّي في «صوت الجلسة». سُمعت ${n} رسالة اليوم.`,
   },
 } as const;

@@ -5,6 +5,7 @@ import { inviteMatches, issueToken, verifyToken } from '../src/auth';
 import { ClaudeRefused, type Claude, type ClaudeRequest } from '../src/claude';
 import { BASE, chatMessages, clean, COACH, generatePrompt } from '../src/prompts';
 import { LIMITS, memoryLimiter, slidingWindow } from '../src/rateLimit';
+import { memoryVoiceStore } from '../src/voice';
 
 const env: Env = { ANTHROPIC_API_KEY: 'k', TOKEN_SIGNING_KEY: 'signing-secret', INVITE_CODE: 'صدى-2026' };
 
@@ -29,7 +30,7 @@ beforeEach(() => {
   reply = 'إذا: فتحت الهاتف\nفسوف: أضعه في الدرج';
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   const limiter = memoryLimiter();
-  app = createApp({ claude: () => fake, limiter: () => limiter });
+  app = createApp({ claude: () => fake, limiter: () => limiter, voice: () => null, voices: () => memoryVoiceStore() });
 });
 
 const post = (path: string, body: unknown, token?: string) =>

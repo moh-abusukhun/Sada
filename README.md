@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 5 (sound and hidden messages). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline. Today has an optional session sound (binaural beats or brown noise) with a sleep-off timer, and the affirmations card can flash your own affirmations as hidden messages.
+**Status:** Phase 6 (your voice). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline. Today has an optional session sound (binaural beats or brown noise) with a sleep-off timer, and the affirmations card can flash your own affirmations as hidden messages. With your cloned voice set up (see [scripts/voice-ab](scripts/voice-ab/README.md)), "استمع" reads the visualisation, affirmations and daydream in your voice, and your affirmations can play very quietly under the brown noise.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -59,6 +59,7 @@ Run from the repository root:
 | `pnpm check:expo-go` | Fails if a dependency won't run in Expo Go or doesn't match SDK 58 |
 | `node scripts/check-no-voice-samples.mjs` | Fails if a voice recording is tracked by Git |
 | `node apps/mobile/scripts/gen-audio.mjs` | Regenerates the session-sound loops in `apps/mobile/assets/audio/` |
+| `node scripts/voice-ab/ab.mjs run` | The blind voice A/B on your computer ([how](scripts/voice-ab/README.md)) |
 
 CI (GitHub Actions) runs all of the above, bundles the app, scans the bundle for API keys, audits dependencies and runs a secret scan.
 
@@ -76,7 +77,7 @@ apps/mobile/            Expo app
   src/templates/        offline templates and examples from the prototype
   src/copy/ar.ts        every Arabic string
 docs/decisions/         one note per decision
-scripts/                repository checks used by CI
+scripts/                repository checks used by CI; voice-ab/ the blind voice A/B you run
 voice-samples/          your recordings for voice cloning: git-ignored, never committed
 ```
 
@@ -105,6 +106,15 @@ Notifications from Sada appear under **Expo Go** in iOS Settings, because Sada r
 2. **Brown noise and volume:** switch to ضجيج بنّي and move the slider; at 100 % it should still be quiet.
 3. **Sleep-off:** choose 10 minutes and leave the phone; the screen stays on and the sound stops after 10 minutes. Pressing the side button also stops it (Sada never plays in the background).
 4. **Hidden messages:** add an affirmation, switch on الرسائل الخفية, and use the app for a minute. A faint flash should appear about every 15–35 seconds, and the counter goes up. With Reduce Motion on (Settings → Accessibility → Motion), it becomes faint static text instead.
+
+## Check on your iPhone (Phase 6)
+
+After the A/B and the proxy set-up:
+
+1. **Status:** Settings → صوتك says your voice is ready. "استمع لصوتك" plays the test line.
+2. **Sessions:** in تخيّل الخطوات or توكيدات اليوم, press استمع. The lines are read in your voice with the current line in bold; إيقاف stops at once. A second time, turn on Airplane Mode: it should still play (saved on the phone).
+3. **Recording in the app (optional):** "احذف صوتي", then "أنشئ صوتي": record a minute, tick the consent, create. Note whether Expo Go asked for the microphone.
+4. **Under the noise:** switch on الرسائل الخفية بصوتك, then play ضجيج بنّي. With headphones you may barely hear your voice; the counter in the affirmations card goes up.
 
 ## Rules
 

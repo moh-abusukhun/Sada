@@ -2,6 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useRepositories } from '../db/RepositoriesProvider';
 import { CoachError, httpCoach, registerDevice, type CoachClient } from './coach';
+import { httpVoice, type VoiceClient } from './voice';
 
 const TOKEN_KEY = 'sada.deviceToken';
 /** Pre-filled server address, if the build sets one (not a secret). */
@@ -10,6 +11,8 @@ export const DEFAULT_PROXY_URL = (process.env.EXPO_PUBLIC_PROXY_URL ?? '').repla
 export interface CoachValue {
   status: 'loading' | 'unset' | 'ready';
   client: CoachClient | null;
+  /** The cloned voice goes through the same proxy and device token (Phase 6). */
+  voice: VoiceClient | null;
   url: string | null;
   connect(url: string, invite: string): Promise<void>;
   disconnect(): Promise<void>;
@@ -79,6 +82,7 @@ export function CoachProvider({ children }: { children: ReactNode }) {
     return {
       status: !state ? 'loading' : ready ? 'ready' : 'unset',
       client: ready ? httpCoach(state!.url!, state!.token!) : null,
+      voice: ready ? httpVoice(state!.url!, state!.token!) : null,
       url: state?.url ?? null,
       connect,
       disconnect,
