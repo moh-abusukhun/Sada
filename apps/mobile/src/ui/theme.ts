@@ -10,7 +10,10 @@ export interface Palette {
   ink: string;
   muted: string;
   line: string;
-  /** Input borders: darker than `line` for 3:1 non-text contrast (WCAG 1.4.11). ⚠️ Guess, rechecked in Phase 7. */
+  /**
+   * Input borders: 3:1 non-text contrast on bg and surface (WCAG 1.4.11), checked by
+   * ui/__tests__/contrast.test.ts. Phase 7 darkened the earlier guesses (1.9–2.8:1).
+   */
   inputLine: string;
   on: string;
   good: string;
@@ -29,7 +32,7 @@ export const light: Palette = {
   ink: '#13313A',
   muted: '#557078',
   line: '#D0DBD6',
-  inputLine: '#9FB3AC',
+  inputLine: '#758C85',
   on: '#FFFFFF',
   good: '#2C7A4B',
   bad: '#A8432A',
@@ -43,7 +46,7 @@ export const dark: Palette = {
   ink: '#E3ECE8',
   muted: '#8FA6AA',
   line: '#234049',
-  inputLine: '#3F6470',
+  inputLine: '#4E7684',
   on: '#1B1203',
   good: '#6CC08B',
   bad: '#E58B6E',

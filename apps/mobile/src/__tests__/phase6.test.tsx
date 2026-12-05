@@ -22,14 +22,6 @@ import * as recordings from '../services/recordings';
 import { makeRepos, renderWithStore } from '../test/renderWithStore';
 import { makeTestRoot } from '../test/TestRoot';
 
-jest.mock('../services/recordings', () => ({
-  pickRecordings: jest.fn(async () => []),
-  recordingSize: jest.fn(() => 1000),
-  recordingBlob: jest.fn((r: { name: string }) => ({ name: r.name })),
-  discardRecording: jest.fn(),
-  useVoiceRecorder: () => ({ recording: false, durationMs: 0, start: jest.fn(async () => true), stop: jest.fn() }),
-}));
-
 interface Played {
   uri: string;
   volume: number;

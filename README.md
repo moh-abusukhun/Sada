@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 6 (your voice). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline. Today has an optional session sound (binaural beats or brown noise) with a sleep-off timer, and the affirmations card can flash your own affirmations as hidden messages. With your cloned voice set up (see [scripts/voice-ab](scripts/voice-ab/README.md)), "استمع" reads the visualisation, affirmations and daydream in your voice, and your affirmations can play very quietly under the brown noise.
+**Status:** Phase 7 (hardening): all phases built. Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline. Today has an optional session sound (binaural beats or brown noise) with a sleep-off timer, and the affirmations card can flash your own affirmations as hidden messages. With your cloned voice set up (see [scripts/voice-ab](scripts/voice-ab/README.md)), "استمع" reads the visualisation, affirmations and daydream in your voice, and your affirmations can play very quietly under the brown noise.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -115,6 +115,21 @@ After the A/B and the proxy set-up:
 2. **Sessions:** in تخيّل الخطوات or توكيدات اليوم, press استمع. The lines are read in your voice with the current line in bold; إيقاف stops at once. A second time, turn on Airplane Mode: it should still play (saved on the phone).
 3. **Recording in the app (optional):** "احذف صوتي", then "أنشئ صوتي": record a minute, tick the consent, create. Note whether Expo Go asked for the microphone.
 4. **Under the noise:** switch on الرسائل الخفية بصوتك, then play ضجيج بنّي. With headphones you may barely hear your voice; the counter in the affirmations card goes up.
+
+## Final check on your iPhone (Phase 7)
+
+This is what "done" means for Sada: the whole day works in Expo Go on your iPhone.
+
+1. **A full day:** morning (wake answer, plan, visualisation, affirmations), day (evidence, hunch, nap, incubation, capture), evening (free writing, review, bedtime question). The next morning, the question shows on جواب الصباح after 04:00.
+2. **VoiceOver in Arabic** (Settings → Accessibility → VoiceOver): every button, switch and tab reads a clear Arabic name; the hidden-message flash is never read; the timers announce themselves.
+3. **Larger text** (Settings → Display & Brightness → Text Size, one or two steps up): nothing is cut off on Today and Settings.
+4. **Dark mode:** switch the phone to dark; text and input borders stay readable.
+
+Automated checks added in this phase:
+- Colour contrast against WCAG 2.1 AA for both palettes (`src/ui/__tests__/contrast.test.ts`). Input borders were darkened to reach 3:1.
+- Every control on every screen has an accessible name (`src/__tests__/a11y.test.tsx`).
+
+The dependency audit shows 8 moderate advisories, none high or critical. They are in `glob` and `minimatch`, used by Jest and Expo's build fingerprinting, and none of that code ships in the app. CI fails on high or critical.
 
 ## Rules
 

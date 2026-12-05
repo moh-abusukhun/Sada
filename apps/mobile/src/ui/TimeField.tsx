@@ -31,7 +31,7 @@ export function TimeField({ value, label, onChange }: { value: string; label: st
       onPress={() =>
         DateTimePickerAndroid.open({ mode: 'time', is24Hour: true, value: date, onValueChange: (_, d) => pick(d) })
       }
-      style={[styles.btn, { borderColor: colors.line }]}
+      style={[styles.btn, { borderColor: colors.inputLine }]}
       testID={`time-${label}`}
     >
       <T variant="body" style={styles.ltr}>

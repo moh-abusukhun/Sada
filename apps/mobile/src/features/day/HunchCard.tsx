@@ -37,7 +37,7 @@ export function HunchCard() {
           value={conf}
           onValueChange={(v) => setConf(Math.round(v))}
           minimumTrackTintColor={accent}
-          maximumTrackTintColor={colors.line}
+          maximumTrackTintColor={colors.inputLine}
           thumbTintColor={accent}
           inverted
           style={styles.slider}

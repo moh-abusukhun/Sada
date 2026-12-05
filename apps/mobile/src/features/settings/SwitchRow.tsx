@@ -27,7 +27,7 @@ export function SwitchRow({
         accessibilityLabel={label}
         value={value}
         onValueChange={onChange}
-        trackColor={{ true: accent, false: colors.line }}
+        trackColor={{ true: accent, false: colors.inputLine }}
       />
     </View>
   );
