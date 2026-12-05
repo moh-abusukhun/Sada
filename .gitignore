@@ -1,0 +1,41 @@
+# Owner's voice recordings for cloning: NEVER commit (the repository is public).
+voice-samples/
+**/voice-samples/
+Sounds.zip
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.key
+*.jks
+*.mobileprovision
+
+# Dependencies and build output
+node_modules/
+dist/
+web-build/
+coverage/
+.expo/
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+
+# Native folders are generated (Expo Go only; no prebuild)
+apps/mobile/ios/
+apps/mobile/android/
+
+# Proxy (Phase 4)
+.wrangler/
+.dev.vars
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
