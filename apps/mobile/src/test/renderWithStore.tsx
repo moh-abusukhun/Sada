@@ -9,6 +9,9 @@ import { createRepositories, type Repositories } from '../repositories';
 import { SaveStatusProvider } from '../ui/SaveStatus';
 import { ThemeProvider } from '../ui/ThemeContext';
 import { openTestDb, testDeps } from './testDb';
+import type { CoachClient } from '../providers/coach';
+import { CoachValueProvider } from '../providers/CoachProvider';
+import { coachValue } from './TestRoot';
 
 /** A fresh in-memory database with real repositories. */
 export async function makeRepos() {
@@ -18,16 +21,21 @@ export async function makeRepos() {
 }
 
 /** Renders a card with the same providers the Today tab uses, over real SQL. */
-export async function renderWithStore(ui: ReactElement, opts: { dayKey?: DayKey; repos?: Repositories; db?: Db } = {}) {
+export async function renderWithStore(
+  ui: ReactElement,
+  opts: { dayKey?: DayKey; repos?: Repositories; db?: Db; coach?: CoachClient | null } = {},
+) {
   const { repos, db } = opts.repos && opts.db ? { repos: opts.repos, db: opts.db } : await makeRepos();
   const dayKey = opts.dayKey ?? '2026-12-05';
   const result = await render(
     <ThemeProvider initialPhase="morning">
       <RepositoriesValueProvider repos={repos} db={db}>
         <SaveStatusProvider>
-          <TodayStoreProvider dayKey={dayKey}>
-            <PlayersProvider>{ui}</PlayersProvider>
-          </TodayStoreProvider>
+          <CoachValueProvider value={coachValue(opts.coach ?? null)}>
+            <TodayStoreProvider dayKey={dayKey}>
+              <PlayersProvider>{ui}</PlayersProvider>
+            </TodayStoreProvider>
+          </CoachValueProvider>
         </SaveStatusProvider>
       </RepositoriesValueProvider>
     </ThemeProvider>,

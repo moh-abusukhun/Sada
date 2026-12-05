@@ -2,7 +2,7 @@
 
 An Arabic-only, right-to-left phone app for a short daily practice that follows the day: a few minutes in the morning, quick notes during the day, and an evening wind-down that leaves a question for the night. Everything is stored on the phone. Tools with weak evidence are kept but labelled as personal experiments.
 
-**Status:** Phase 3 (reminders and data control). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has daily morning and evening reminders, export, import, delete everything and an app lock; the nap and incubation timers notify you with the screen locked. Coach and the AI buttons arrive in Phase 4.
+**Status:** Phase 4 (Coach). Today has all fourteen morning, day and evening tools from the prototype; the Journal lists every day with content; Insight shows the last 7 days, the habit curve and hunch calibration. Settings has reminders, export, import, delete everything and an app lock. With the coach connected (see [apps/proxy](apps/proxy/README.md)), المدرّب chats with Claude and the suggestion buttons appear in the cards; without it, everything else works offline.
 
 ## Run it on your iPhone (Expo Go)
 
@@ -55,6 +55,7 @@ Run from the repository root:
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript |
 | `pnpm test` | Unit, component and full-day tests (Jest, real SQL over in-memory SQLite) |
+| `pnpm --filter proxy test` | Proxy routes, validation, rate limits, prompt injection and safety rules (Vitest) |
 | `pnpm check:expo-go` | Fails if a dependency won't run in Expo Go or doesn't match SDK 58 |
 | `node scripts/check-no-voice-samples.mjs` | Fails if a voice recording is tracked by Git |
 
@@ -78,7 +79,7 @@ scripts/                repository checks used by CI
 voice-samples/          your recordings for voice cloning: git-ignored, never committed
 ```
 
-Later phases add `apps/proxy` (Cloudflare Worker for the coach and voice) and `packages/shared` (request and response schemas).
+`apps/proxy` is the Cloudflare Worker for the coach (and later the voice); `packages/shared` holds the request and response schemas both sides use.
 
 ## Backups
 

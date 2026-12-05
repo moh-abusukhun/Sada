@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ar } from '../../copy/ar';
+import { parseIfThen } from '../../domain/coachContext';
 import { isBlank } from '../../domain/text';
+import { useCoach } from '../../providers/CoachProvider';
+import { aiMessage } from '../coach/aiMessage';
 import { Button } from '../../ui/Button';
 import { Row, StatusMsg } from '../../ui/bits';
 import { Card } from '../../ui/Card';
@@ -12,9 +15,34 @@ import { useTodayStore } from '../today/TodayStore';
 export function PlanCard() {
   const { data, actions } = useTodayStore();
   const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const { client } = useCoach();
   if (!data) return null;
   const c = ar.morning.plan;
   const d = data.day;
+
+  // PROTOTYPE `aiPlan`
+  const suggest = async () => {
+    if (!client || busy) return;
+    if (isBlank(d.wish)) {
+      setMsg(ar.ai.planNeedWish);
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    try {
+      const t = await client.generate({ kind: 'ifthen', wish: d.wish!, obstacle: d.obstacle || undefined });
+      const plan = parseIfThen(t);
+      if (plan) {
+        actions.patchDay(plan);
+        setMsg(ar.ai.planDone);
+      } else setMsg(t || ar.ai.planNone);
+    } catch (e) {
+      setMsg(aiMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const save = async () => {
     if (isBlank(d.cue) || isBlank(d.action)) {
@@ -54,6 +82,7 @@ export function PlanCard() {
         </View>
       </View>
       <Row>
+        {client ? <Button label={busy ? ar.ai.wait : ar.ai.plan} disabled={busy} onPress={suggest} /> : null}
         <Button label={c.save} kind="primary" onPress={save} />
       </Row>
       <StatusMsg text={msg} />

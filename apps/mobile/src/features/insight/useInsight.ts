@@ -16,7 +16,7 @@ export interface InsightData {
 }
 
 /** Everything the البصيرة screen shows, reloaded whenever the tab is focused. */
-export function useInsight(today: DayKey): InsightData | null {
+export function useInsight(today: DayKey, version = 0): InsightData | null {
   const repos = useRepositories();
   const [data, setData] = useState<InsightData | null>(null);
   useFocusEffect(
@@ -49,7 +49,9 @@ export function useInsight(today: DayKey): InsightData | null {
       return () => {
         alive = false;
       };
-    }, [repos, today]),
+      // `version` is a reload trigger (bumped after a new pattern analysis).
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [repos, today, version]),
   );
   return data;
 }

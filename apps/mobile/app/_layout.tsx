@@ -17,6 +17,7 @@ import { migrate } from '../src/db/migrations';
 import { RepositoriesProvider, useRepositories } from '../src/db/RepositoriesProvider';
 import { phaseFor } from '../src/domain/time';
 import { AppLockProvider } from '../src/features/lock/AppLock';
+import { CoachProvider } from '../src/providers/CoachProvider';
 import { useNotificationDeepLinks } from '../src/services/deepLinks';
 import { configureNotifications } from '../src/services/notifications';
 import { syncReminders } from '../src/services/reminders';
@@ -73,8 +74,10 @@ function DbGate({ children }: { children: ReactNode }) {
           <RepositoriesProvider>
             <SaveStatusProvider>
               <AppLockProvider>
-                {children}
-                <Startup />
+                <CoachProvider>
+                  {children}
+                  <Startup />
+                </CoachProvider>
               </AppLockProvider>
             </SaveStatusProvider>
           </RepositoriesProvider>

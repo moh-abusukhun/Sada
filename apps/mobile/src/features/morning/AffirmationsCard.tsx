@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { ar } from '../../copy/ar';
+import { parseLines } from '../../domain/coachContext';
+import { useCoach } from '../../providers/CoachProvider';
 import { EX_AFF, PACE } from '../../templates';
+import { aiMessage } from '../coach/aiMessage';
 import { Button } from '../../ui/Button';
-import { Chip, ChipButton, List, ListItem, Muted, Row } from '../../ui/bits';
+import { Chip, ChipButton, List, ListItem, Muted, Row, StatusMsg } from '../../ui/bits';
 import { Card } from '../../ui/Card';
 import { Field } from '../../ui/Field';
 import { T } from '../../ui/Text';
@@ -15,10 +18,35 @@ import { useTodayStore } from '../today/TodayStore';
  */
 export function AffirmationsCard() {
   const { data, actions } = useTodayStore();
+  const { client } = useCoach();
   const [draft, setDraft] = useState('');
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
   if (!data) return null;
   const c = ar.morning.aff;
   const items = data.affirmations;
+
+  // PROTOTYPE `aiAffirm`
+  const suggest = async () => {
+    if (!client || busy) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const t = await client.generate({
+        kind: 'affirmations',
+        wish: data.day.wish || undefined,
+        obstacle: data.day.obstacle || undefined,
+      });
+      const s = parseLines(t).slice(0, 3);
+      setSuggestions(s);
+      if (!s.length) setMsg(ar.ai.affirmNone);
+    } catch (e) {
+      setMsg(aiMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const add = async (text: string) => {
     const t = text.trim();
@@ -58,13 +86,22 @@ export function AffirmationsCard() {
             setDraft('');
           }}
         />
+        {client ? <Button label={busy ? ar.ai.wait : ar.ai.affirm} disabled={busy} onPress={suggest} /> : null}
       </Row>
       <Row>
-        <Chip label={ar.common.examples} />
-        {EX_AFF.map((t) => (
-          <ChipButton key={t} label={t} onPress={() => add(t)} />
+        <Chip label={suggestions.length ? ar.ai.suggestions : ar.common.examples} />
+        {(suggestions.length ? suggestions : EX_AFF).map((t) => (
+          <ChipButton
+            key={t}
+            label={t}
+            onPress={async () => {
+              await add(t);
+              setSuggestions((s) => s.filter((x) => x !== t));
+            }}
+          />
         ))}
       </Row>
+      <StatusMsg text={msg} />
       {items.length ? (
         <>
           <T variant="why" muted>

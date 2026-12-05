@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) for `pnpm --filter proxy dev`. Names only here.
+ANTHROPIC_API_KEY=
+TOKEN_SIGNING_KEY=
+INVITE_CODE=
